@@ -2,6 +2,18 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.8.2] - 2026-11-30
+
+On the maintainer's word, after a test where a new subagent spent nearly all its tokens loading its context before the first step, a session keeps a small task to itself.
+
+### Changed
+
+- `Workers` hands a task to another agent only when it takes more reading, editing and testing than the context a new worker loads before it starts. A smaller task is done by the session that holds it. The model choice, the checklist with evidence for each step, and keeping design, architecture and data decisions are unchanged.
+
+To act on:
+
+- Nothing. The next session gets the rule.
+
 ## [kaizen 2.8.1] - 2026-11-30
 
 On the maintainer's direct word, a cheaper worker now has to prove each step it reports, so handing work down does not lower what reaches the coordinator.
