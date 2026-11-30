@@ -3,6 +3,9 @@
   "owner": {
     "name": "rapidkaizen-cloud"
   },
+  "metadata": {
+    "description": "The marketplace of kaizen, a plugin of standalone skills and a working-rules hook for building an app with an agent."
+  },
   "plugins": [
     {
       "name": "kaizen",

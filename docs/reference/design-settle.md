@@ -30,13 +30,29 @@ Printed first, before anything is asked:
 
 1. **After its reading**, one sentence, for your correction.
 2. **At the one round of questions**, two at most. What the documents already answer is not asked.
-3. **At the two frames**: `A`, `B`, a mix, or neither. A mix is applied and shown again until you ratify it; `neither` gets one new pair.
+3. **At the two frames**: `A`, `B`, a mix, or neither. A mix is applied and shown again until you ratify it; `neither` gets one new pair. A pick or a mix that asks for an item below a floor is named with its fix before it is drawn, and the frames come with one line counting what each floor caught.
 
 It does not stop while it writes `DESIGN.md`: each value the picked frame does not show is printed as one line with its basis, and a line you cancel is corrected in one edit.
 
 ## The frames
 
 Two files, `frame-a.html` and `frame-b.html`, each opened in a browser by its path. They draw the proving page — the page the primary role uses most, unless you name another — with the app's real labels and rows, at both widths, as the platform's own apps look. They differ in structure: layout, navigation, density.
+
+## Floors
+
+A floor is the part of a design skill a drawn page passes or fails: what it rules out, or a threshold it sets. Where one is installed, the session reads its floor too. None is required.
+
+| Skill | Its floor |
+|---|---|
+| [`unslop`](https://github.com/heydamir/unslop) | Its signs list, without the `Template look` group |
+| `impeccable` | The `Verify` and `Refuse` lists of its craft floor, and what its design hook reports after each edit |
+| `ui-ux-pro-max` | The `CRITICAL` and `HIGH` checks of its priority table; on native or mobile UI also its pre-delivery checklist |
+
+- **No frame falls below a floor you have not waived by name**, even where your answers or an existing `DESIGN.md` ask for it, because a look picked from too little research often does. A floor's suggested values, styles, fonts and directions never set your direction; only what it rules out does. `frontend-design` sets no floor.
+- **Where two floors disagree, the stricter holds.**
+- **A line of an existing `DESIGN.md` below a floor is named with its fix** at the round of questions.
+- **You can keep an item.** Say so after the session names it; `DESIGN.md` records it under `## Do's and Don'ts` as waived, and no later session fixes it. An item its own skill calls a ban, such as impeccable's eyebrow, cannot be kept.
+- **The frames come with one line** counting what each floor caught: `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`.
 
 ## The check
 
@@ -65,7 +81,7 @@ The script runs your installed Chrome headless on a temporary profile, and takes
 
 - **The other pages.** Their layout is untouched; they are listed in `docs/queue.md` — in the report where the repo keeps no `docs/` — and restyled one per session.
 - **An audit of the app as it is.**
-- **A design skill.** `impeccable`, `frontend-design` and `ui-ux-pro-max` are read where installed; none is required, and none may write a file.
+- **A design skill.** `impeccable`, `frontend-design` and `ui-ux-pro-max` are read where installed; none is required, and none may write a file. Of `unslop`, only its signs list is read.
 
 > [!WARNING]
 > In an app that already has pages, the tokens reach every page the moment the styling files are written. The session says so at the frames.

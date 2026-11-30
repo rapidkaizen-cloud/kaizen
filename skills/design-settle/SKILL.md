@@ -18,6 +18,20 @@ One session settles the direction and proves it on one page. Every other page is
 - **A code-minimizing mode of the session governs how the code is written, never what the design holds.**
 - **Commit once, at the close.** Never push, merge or open a pull request.
 
+## Floors of installed design skills
+
+A floor is what a design skill rules out, or the threshold it sets, that a drawn page passes or fails; everything else in the skill is taste, which `DESIGN.md` outranks.
+
+| Skill installed | Its floor, by path from its `SKILL.md` |
+|---|---|
+| `unslop` | `references/signs.md`, its `Template look` group excepted |
+| `impeccable` | the `Verify` and `Refuse` sections of `reference/craft-floor.md`, and what its design hook reports after an edit where it runs, never its deferred end-of-session pass |
+| `ui-ux-pro-max` | the `CRITICAL` and `HIGH` rows of the priority table in its `SKILL.md`; on native or mobile UI also the `Pre-Delivery Checklist` of `references/pro-rules.md`, its items that run a search or read another file excepted |
+
+- **Bind only what a floor rules out and the threshold it sets**, never a value, style, font or direction it proposes, and run none of their scripts, searches or file writers.
+- **Two floors disagree → hold the stricter.**
+- **Never waive an item its skill marks as a ban.**
+
 ## Step 0 — read, print, read back
 
 Read in one round: `AGENTS.md`, `docs/README.md` and the files it links, `DESIGN.md`, the styling files, the listing of the component folder, the routes. A file that is absent is a row that says so, never a stop.
@@ -54,7 +68,7 @@ Ask in one round, two at most, and skip what the documents already answer:
 - **Copy voice**: formal or casual, in the app's language.
 
 - **No styling stack recorded → ask it in the same round**, recommending the frontend's own default.
-- **A `DESIGN.md` already written → ask what must change.** What the user does not name stays.
+- **A `DESIGN.md` already written → ask what must change.** What the user does not name stays, except a line below a floor not recorded as waived, which you name with its fix in the same round.
 
 ## Step 2 — two frames
 
@@ -66,10 +80,12 @@ Draw the proving page twice, as `src/design-canvas/frame-a.html` and `frame-b.ht
 - **Make each frame hold at both widths of Step 1.**
 - **Name every CSS variable as the token it will become.**
 - **A design skill is installed (`impeccable`, `frontend-design`, `ui-ux-pro-max`) → read only its part for what you are drawing.** None is required, and none may write a file.
+- **Draw nothing below a floor but an item `DESIGN.md` records as waived.**
 
-Give both paths with one line of rationale each, and stop: `A`, `B`, a mix, or neither.
+Give both paths with one line of rationale each, then one line of the items each installed floor caught and the waived items the frames hold, as `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`, and stop: `A`, `B`, a mix, or neither.
 
 - **A mix or a correction → apply it to the picked file and show it again**, until the user ratifies it.
+- **A pick, mix or correction that asks for an item below a floor → name it and its fix before drawing**, and draw it only on the user's explicit word.
 - **Neither → ask what both miss, then draw one new pair.**
 - **In an app that already has pages, say at this stop that the tokens reach every page at once**, while the layout changes only on the proving page.
 
@@ -86,7 +102,7 @@ Give both paths with one line of rationale each, and stop: `A`, `B`, a mix, or n
 | `## Layout` | spacing base, desktop breakpoint, lowest supported width, density |
 | `## Elevation & Depth` · `## Shapes` | as ratified |
 | `## Components` | a table of component tokens; one icon family |
-| `## Do's and Don'ts` | only what the user ratified |
+| `## Do's and Don'ts` | only what the user ratified; each item below a floor the user kept, as one line that names it as waived |
 | `## Page Composition` | the shell, the proving page by route, a table of page kinds |
 | `## Contrast` | each pair against 4.5:1 for text and 3:1 for non-text |
 

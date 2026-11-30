@@ -25,13 +25,14 @@ The plugin asks nothing. When a session starts, its hook prints the eleven [work
 
 ## Optional design skills
 
-None is required, and a session never asks for one. Where one is installed, `design-settle` and `ui-build` read the part of it the work at hand needs.
+None is required, and a session never asks for one. Where one is installed, `design-settle` and `ui-build` read the part of it the work at hand needs, and its floor — what it rules out or a threshold it sets — outranks `DESIGN.md`.
 
 | Skill | Install |
 |---|---|
-| `impeccable` | `npx impeccable install` |
+| `impeccable` | `/plugin marketplace add pbakaus/impeccable`, then `/plugin install impeccable@impeccable` |
 | `frontend-design` | `/plugin` |
 | `ui-ux-pro-max` | `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`, then `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill` |
+| `unslop` | `/plugin marketplace add heydamir/unslop`, then `/plugin install unslop@heydamir`. Only its list of slop signs is read |
 
 ## Recommended for a web app
 

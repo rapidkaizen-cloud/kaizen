@@ -2,6 +2,59 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.10.1] - 2026-11-30
+
+`claude plugin validate` passes with no warning.
+
+### Changed
+
+- `.claude-plugin/marketplace.json` describes the marketplace under `metadata.description`.
+- The maintainers' `CLAUDE.md` moved from the repo root to `.claude/CLAUDE.md`: the repo root is the plugin root, where Claude Code never loads a `CLAUDE.md`. A session in this repo still reads it as project instructions.
+
+To act on:
+
+- Nothing in an app repo.
+
+## [kaizen 2.10.0] - 2026-11-30
+
+On the maintainer's word, the rule 2.9.0 set for `unslop` now holds for every installed design skill: its floor outranks `DESIGN.md`, its taste never does.
+
+### Added
+
+- A floor is what a design skill rules out, or a threshold it sets, that a built page passes or fails. `ui-build` and `design-settle` read only that part: the signs list of `unslop` without its `Template look` group; the `Verify` and `Refuse` sections of `impeccable`'s `reference/craft-floor.md`, plus what its design hook reports after an edit; the `CRITICAL` and `HIGH` rows of `ui-ux-pro-max`'s priority table, plus the `Pre-Delivery Checklist` of its `references/pro-rules.md` on native or mobile UI. `frontend-design` has no floor and stays taste.
+- Where two floors disagree, the stricter holds.
+- An item its own skill calls a ban, such as `impeccable`'s eyebrow above a heading, cannot be waived.
+- The close of `ui-build`, and the frames of `design-settle`, print one line that counts what each installed floor caught and names each waived item: `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`.
+
+### Changed
+
+- `DESIGN.md` wins over every source of taste but a floor. A value, style, font or direction a skill proposes never outranks it.
+- Correcting a `DESIGN.md` line below a floor, keeping an item only on the user's explicit word recorded as waived under `## Do's and Don'ts`, and reporting an item outside the change as a finding now cover every floor, not only slop signs.
+- `docs/start/install.md` installs `impeccable` as the plugin `impeccable@impeccable` from the `pbakaus/impeccable` marketplace, no longer through `npx`.
+
+To act on:
+
+- Nothing in an app repo. A waived line `DESIGN.md` already holds for a slop sign stays valid.
+- A machine that installed `impeccable` through `npx`: install the plugin instead, so its craft floor and design hook stay current.
+
+## [kaizen 2.9.0] - 2026-11-30
+
+On the maintainer's word, because a look picked from too little research often holds slop, the slop signs of `unslop` now outrank `DESIGN.md` wherever `unslop` is installed.
+
+### Added
+
+- `ui-build` reads only the signs list of `unslop` (`references/signs.md`) and builds no element that shows a sign. A `DESIGN.md` line that asks for one is corrected in the same commit and named at the close as a line the user can cancel. A sign in code outside the change is a finding that names `unslop`.
+- `design-settle` draws no sign in a frame, names a sign and its fix before drawing a pick or mix that asks for one, and names each sign of an existing `DESIGN.md` at the round of questions.
+- The user keeps a sign only by explicit word after it is named. `DESIGN.md` records it under `## Do's and Don'ts` as waived, and later sessions leave it alone.
+
+### Changed
+
+- `DESIGN.md` wins over every source of taste but a slop sign. The sizes and values in unslop's fixes, its token defaults and its passes never apply; only the sign does.
+
+To act on:
+
+- Nothing. Without `unslop` installed, nothing changes. To use it: `/plugin marketplace add heydamir/unslop`, then `/plugin install unslop@heydamir`.
+
 ## [kaizen 2.8.2] - 2026-11-30
 
 On the maintainer's word, after a test where a new subagent spent nearly all its tokens loading its context before the first step, a session keeps a small task to itself.
