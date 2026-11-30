@@ -36,9 +36,9 @@ None is required: the same four as on Claude Code, read where installed.
 
 | Skill | Install |
 |---|---|
-| `impeccable` | Copy the folder that holds its `SKILL.md` to `~/.gemini/config/skills/impeccable/` |
+| `impeccable` | Copy the folder that holds its `SKILL.md`, with its `reference/`, to `~/.gemini/config/skills/impeccable/` |
 | `frontend-design` | Copy its folder to `~/.gemini/config/skills/frontend-design/` |
-| `ui-ux-pro-max` | Copy the folder that holds its `SKILL.md` to `~/.gemini/config/skills/ui-ux-pro-max/` |
+| `ui-ux-pro-max` | Copy the folder that holds its `SKILL.md`, with its `references/`, to `~/.gemini/config/skills/ui-ux-pro-max/` |
 | `unslop` | Copy the folder that holds its `SKILL.md`, with its `references/`, to `~/.gemini/config/skills/unslop/` |
 
 > [!NOTE]

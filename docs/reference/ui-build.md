@@ -6,7 +6,7 @@ The rules a session builds UI by: where a component comes from, its states, and 
 |---|---|
 | Kind | Skill — no command |
 | Loads when | A session creates or edits a component, touches a styling value, or writes on-screen text |
-| Reads | `DESIGN.md`, the shared component folder, an installed design skill for the part at hand, the signs list of `unslop` where installed, `modern-web-guidance` in a web app |
+| Reads | `DESIGN.md`, the shared component folder, an installed design skill for the part at hand, the floor of each installed design skill, `modern-web-guidance` in a web app |
 | Source | `skills/ui-build/SKILL.md` |
 
 ## What you will see
@@ -35,14 +35,23 @@ The session says so once, then builds from the tokens and components the repo al
 
 Where `impeccable`, `frontend-design` or `ui-ux-pro-max` is installed, the session reads only the part for the component at hand. None is required.
 
-## Slop signs
+## Floors
 
-Where [`unslop`](https://github.com/heydamir/unslop) is installed, the session reads its signs list (purple gradients, glows, emoji icons, uppercase tracked labels, `transition-all` and the like) and nothing else of it. It is not required.
+A floor is the part of a design skill a built page passes or fails: what it rules out, or a threshold it sets. Where one is installed, the session reads its floor too. None is required.
 
-- **A sign outranks `DESIGN.md`.** Nothing it builds shows one, even where `DESIGN.md` asks for it, because a look picked from too little research often holds one. The sizes and values in unslop's fixes never outrank `DESIGN.md`; only the sign does.
-- **A `DESIGN.md` line that asks for a sign is corrected** in the same commit as the fix, and named at the close as a line you can cancel.
-- **You can keep a sign.** Say so after the session names it; it becomes a line under `## Do's and Don'ts` in `DESIGN.md` that marks the sign as waived, and no later session fixes it.
-- **A sign in code outside the change is reported** as a finding that names `unslop`, never fixed inside other work.
+| Skill | Its floor | For example |
+|---|---|---|
+| [`unslop`](https://github.com/heydamir/unslop) | Its signs list, without the `Template look` group | Purple gradients, glows, emoji icons, uppercase tracked labels, `transition-all` |
+| `impeccable` | The `Verify` and `Refuse` lists of its craft floor, and what its design hook reports after each edit | Text contrast, line length, letter-spacing floor, focus rings and other browser surfaces, gradient text, an eyebrow above a heading |
+| `ui-ux-pro-max` | The `CRITICAL` and `HIGH` checks of its priority table; on native or mobile UI also its pre-delivery checklist | Touch targets, labelled icon buttons, no horizontal scroll, zoom left on, safe areas |
+
+- **A floor outranks `DESIGN.md`.** Nothing the session builds falls below one, even where `DESIGN.md` asks for it, because a look picked from too little research often does. A floor's suggested values, styles, fonts and directions never outrank `DESIGN.md`; only what it rules out does. `frontend-design` sets no floor.
+- **Where two floors disagree, the stricter holds.**
+- **A `DESIGN.md` line below a floor is corrected** in the same commit as the fix, and named at the close as a line you can cancel.
+- **You can keep an item.** Say so after the session names it; it becomes a line under `## Do's and Don'ts` in `DESIGN.md` that marks it as waived, and no later session fixes it. An item its own skill calls a ban, such as impeccable's eyebrow, cannot be kept.
+- **An item in code outside the change is reported** as a finding that names its skill, never fixed inside other work.
+- **The close counts what each floor caught**, in one line: `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`.
+- **No script, search or file writer of these skills runs.**
 
 ## Web guidance
 
@@ -51,7 +60,7 @@ Where `modern-web-guidance` is installed and the app is a web app, the session f
 ## What it does not cover
 
 - **Existing copy that breaks a rule.** It is reported as a finding, never rewritten inside other work.
-- **The design itself.** `DESIGN.md` wins over every other source of taste but a slop sign, and [design-settle](design-settle.md) writes it.
+- **The design itself.** `DESIGN.md` wins over every other source of taste but a floor, and [design-settle](design-settle.md) writes it.
 
 The writing rules are adapted from the `better-writing` skill of [jakubkrehel/skills](https://github.com/jakubkrehel/skills) (MIT).
 

@@ -30,7 +30,7 @@ Printed first, before anything is asked:
 
 1. **After its reading**, one sentence, for your correction.
 2. **At the one round of questions**, two at most. What the documents already answer is not asked.
-3. **At the two frames**: `A`, `B`, a mix, or neither. A mix is applied and shown again until you ratify it; `neither` gets one new pair. A pick or a mix that asks for a slop sign is named with its fix before it is drawn.
+3. **At the two frames**: `A`, `B`, a mix, or neither. A mix is applied and shown again until you ratify it; `neither` gets one new pair. A pick or a mix that asks for an item below a floor is named with its fix before it is drawn, and the frames come with one line counting what each floor caught.
 
 It does not stop while it writes `DESIGN.md`: each value the picked frame does not show is printed as one line with its basis, and a line you cancel is corrected in one edit.
 
@@ -38,13 +38,21 @@ It does not stop while it writes `DESIGN.md`: each value the picked frame does n
 
 Two files, `frame-a.html` and `frame-b.html`, each opened in a browser by its path. They draw the proving page — the page the primary role uses most, unless you name another — with the app's real labels and rows, at both widths, as the platform's own apps look. They differ in structure: layout, navigation, density.
 
-## Slop signs
+## Floors
 
-Where [`unslop`](https://github.com/heydamir/unslop) is installed, the session reads its signs list and nothing else of it. It is not required.
+A floor is the part of a design skill a drawn page passes or fails: what it rules out, or a threshold it sets. Where one is installed, the session reads its floor too. None is required.
 
-- **No frame holds a sign you have not kept by name**, even where your answers or an existing `DESIGN.md` ask for one, because a look picked from too little research often holds one. The sizes and values in unslop's fixes never set your direction; only the sign is ruled out.
-- **A sign in an existing `DESIGN.md` is named with its fix** at the round of questions.
-- **You can keep a sign.** Say so after the session names it; `DESIGN.md` records it under `## Do's and Don'ts` as waived, and no later session fixes it.
+| Skill | Its floor |
+|---|---|
+| [`unslop`](https://github.com/heydamir/unslop) | Its signs list, without the `Template look` group |
+| `impeccable` | The `Verify` and `Refuse` lists of its craft floor, and what its design hook reports after each edit |
+| `ui-ux-pro-max` | The `CRITICAL` and `HIGH` checks of its priority table; on native or mobile UI also its pre-delivery checklist |
+
+- **No frame falls below a floor you have not waived by name**, even where your answers or an existing `DESIGN.md` ask for it, because a look picked from too little research often does. A floor's suggested values, styles, fonts and directions never set your direction; only what it rules out does. `frontend-design` sets no floor.
+- **Where two floors disagree, the stricter holds.**
+- **A line of an existing `DESIGN.md` below a floor is named with its fix** at the round of questions.
+- **You can keep an item.** Say so after the session names it; `DESIGN.md` records it under `## Do's and Don'ts` as waived, and no later session fixes it. An item its own skill calls a ban, such as impeccable's eyebrow, cannot be kept.
+- **The frames come with one line** counting what each floor caught: `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`.
 
 ## The check
 

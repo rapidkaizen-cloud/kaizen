@@ -2,6 +2,28 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.10.0] - 2026-11-30
+
+On the maintainer's word, the rule 2.9.0 set for `unslop` now holds for every installed design skill: its floor outranks `DESIGN.md`, its taste never does.
+
+### Added
+
+- A floor is what a design skill rules out, or a threshold it sets, that a built page passes or fails. `ui-build` and `design-settle` read only that part: the signs list of `unslop` without its `Template look` group; the `Verify` and `Refuse` sections of `impeccable`'s `reference/craft-floor.md`, plus what its design hook reports after an edit; the `CRITICAL` and `HIGH` rows of `ui-ux-pro-max`'s priority table, plus the `Pre-Delivery Checklist` of its `references/pro-rules.md` on native or mobile UI. `frontend-design` has no floor and stays taste.
+- Where two floors disagree, the stricter holds.
+- An item its own skill calls a ban, such as `impeccable`'s eyebrow above a heading, cannot be waived.
+- The close of `ui-build`, and the frames of `design-settle`, print one line that counts what each installed floor caught and names each waived item: `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`.
+
+### Changed
+
+- `DESIGN.md` wins over every source of taste but a floor. A value, style, font or direction a skill proposes never outranks it.
+- Correcting a `DESIGN.md` line below a floor, keeping an item only on the user's explicit word recorded as waived under `## Do's and Don'ts`, and reporting an item outside the change as a finding now cover every floor, not only slop signs.
+- `docs/start/install.md` installs `impeccable` as the plugin `impeccable@impeccable` from the `pbakaus/impeccable` marketplace, no longer through `npx`.
+
+To act on:
+
+- Nothing in an app repo. A waived line `DESIGN.md` already holds for a slop sign stays valid.
+- A machine that installed `impeccable` through `npx`: install the plugin instead, so its craft floor and design hook stay current.
+
 ## [kaizen 2.9.0] - 2026-11-30
 
 On the maintainer's word, because a look picked from too little research often holds slop, the slop signs of `unslop` now outrank `DESIGN.md` wherever `unslop` is installed.
