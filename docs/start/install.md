@@ -1,6 +1,6 @@
 # Install
 
-Two commands in Claude Code and a restart. For Antigravity, see [Run on Antigravity](../guide/antigravity.md).
+Two commands in Claude Code and a restart. For Codex, see [Run on Codex](../guide/codex.md); for Antigravity, [Run on Antigravity](../guide/antigravity.md).
 
 ## Before you start
 
@@ -21,7 +21,7 @@ Two commands in Claude Code and a restart. For Antigravity, see [Run on Antigrav
 2. **Turn on `autoUpdate`.** In `~/.claude/settings.json`, set `"autoUpdate": true` on `kaizen` under `extraKnownMarketplaces`, so a new version reaches the machine at its next start.
 3. **Restart Claude Code.**
 
-The plugin asks nothing. When a session starts, its hook prints the ten [working rules](../concepts/working-rules.md) in every repo.
+The plugin asks nothing. When a session starts, its hook prints the eleven [working rules](../concepts/working-rules.md) in every repo.
 
 ## Optional design skills
 

@@ -11,4 +11,5 @@ Each line holds until the user waives it, in chat or in the repo's `AGENTS.md`. 
 - **Closing** — report per item what changed or `UNTOUCHED`, each default you chose, and what the user must do by hand.
 - **Corrections** — fix what the user corrected, then offer to make it impossible at the highest level that holds — code, type, lint naming the replacement, test, prose last — and pair it with its enforcer in the `| Rule | Enforced by |` table of the repo's `AGENTS.md`.
 - **Comments** — never comment a workaround or a shortcut's limit, even where another plugin asks for a `shortcut:` comment: fix the root cause or queue the rest, a shortcut's limit with when to upgrade it; comment only a license, an outside constraint, a public API contract or an issue link.
+- **Workers** — hand another agent a task with the checklist of its steps, check its report against that checklist before marking the task done, and keep design, architecture and data decisions yourself.
 - **Skills** — load the skill before its work: UI `ui-build` · SQL `db-ops` · query, key or env var `logic-build` · a document `docs-format` · a page or feature `build-flow`.

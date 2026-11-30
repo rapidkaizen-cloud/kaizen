@@ -3,8 +3,8 @@
 // `KAIZEN_OUTPUT_DIR` names a folder: each repo, linked worktree and Orca folder workspace has
 // its own folder there. It never refuses, holds or blocks, and exits 0 on every path. Silent
 // where `.kaizen-rules-off` sits in the project folder or one above it. Argument: the hook event
-// name — `SessionStart`, `SubagentStart` or `PostToolUse` on Claude Code, `PreInvocation` on
-// Antigravity. `PostToolUse` names a new file written outside the session's own folder.
+// name — `SessionStart`, `SubagentStart` or `PostToolUse` on Claude Code, `SessionStart` on Codex,
+// `PreInvocation` on Antigravity. `PostToolUse` names a new file written outside the session's own folder.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -12,6 +12,9 @@ const { execFileSync } = require('child_process');
 
 const MARK = '## kaizen working rules';
 const OUTPUT = (process.env.KAIZEN_OUTPUT_DIR || '').trim();
+
+// ASCII only: Codex on Windows runs the hook in Windows PowerShell, which re-encodes any other byte.
+const print = (o) => process.stdout.write(JSON.stringify(o).replace(/[\u0080-￿]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`));
 
 function turnedOff(dir) {
   for (dir = path.resolve(dir); ; dir = path.dirname(dir)) {
@@ -60,7 +63,7 @@ try {
     const stray = strayFile(JSON.parse(fs.readFileSync(0, 'utf8').replace(/^﻿/, '') || '{}'));
     if (stray) {
       const note = `${stray.file} is a new file outside the output folder ${stray.own}. If it was made for the user, move it there now. If it belongs to another repo or to an app's own folder, leave it and say so.`;
-      process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: event, additionalContext: note } }));
+      print({ hookSpecificOutput: { hookEventName: event, additionalContext: note } });
     }
   } else if (event === 'PreInvocation') {
     // Antigravity runs this before every model call: hand the rules over once per conversation,
@@ -70,11 +73,11 @@ try {
     let seen = false;
     try { seen = fs.readFileSync(p.transcriptPath, 'utf8').includes(MARK); } catch (e) {}
     if (!p.invocationNum && !seen && !turnedOff(root)) {
-      process.stdout.write(JSON.stringify({ injectSteps: [{ userMessage: rules + output(root) }] }));
+      print({ injectSteps: [{ userMessage: rules + output(root) }] });
     }
   } else if (!turnedOff(process.env.CLAUDE_PROJECT_DIR || process.cwd())) {
     // stdin is never read here: on Windows a piped payload can leave it open and stall the session.
-    process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: event, additionalContext: rules + output(process.env.CLAUDE_PROJECT_DIR || process.cwd()) } }));
+    print({ hookSpecificOutput: { hookEventName: event, additionalContext: rules + output(process.env.CLAUDE_PROJECT_DIR || process.cwd()) } });
   }
 } catch (e) {
   // Silent: a hook error must never reach the session.

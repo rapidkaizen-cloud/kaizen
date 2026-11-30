@@ -1,0 +1,57 @@
+# Run on Codex
+
+Two commands in a terminal and one review inside Codex, once per machine, and the eight skills and the working rules are there in every folder `codex` opens. For Claude Code, see [Install](../start/install.md).
+
+> [!NOTE]
+> Seen on `codex-cli` 0.172.0 on Windows, installed from a local folder. [What is proven](../reference/status.md) says what has not been seen.
+
+## Before you start
+
+| Needs | Why |
+|---|---|
+| The Codex CLI, `codex`, logged in | The host the commands below are typed into |
+| Node.js on `PATH` | The hook that prints the working rules runs on it. Without Node it prints nothing |
+| `python3` | `norms-help` calls it |
+
+## Install the plugin
+
+```
+codex plugin marketplace add rapidkaizen-cloud/kaizen
+codex plugin add kaizen@kaizen
+```
+
+The copy lands in `~/.codex/plugins/cache/kaizen/kaizen/<version>`. Codex reads the plugin's `.codex-plugin/plugin.json`; the marketplace is the repo's `.claude-plugin/marketplace.json`, which Codex also reads.
+
+## Trust the hook
+
+Codex skips a plugin's hook until you review it, so the working rules stay out of every session until you do.
+
+1. **Start `codex`** in any folder.
+2. **Type `/hooks`** and trust the `SessionStart` hook of `kaizen`.
+3. **Start a new session.** The rules reach a session when it starts.
+
+## Check that it loaded
+
+- `codex plugin list` names `kaizen@kaizen` as `installed, enabled`.
+- Ask a new session to list its skills: it names the eight as `kaizen:<name>`.
+- Ask it which working rules it was given: it quotes `## kaizen working rules`.
+
+## What is absent there
+
+- **The `Quota` row** of `design-settle`: it reads `not read`.
+- **The rules in a subagent.** The hook runs when a session starts; a subagent Codex spawns gets no copy of its own.
+- **The output folder's note after a write.** With `KAIZEN_OUTPUT_DIR` set, the rule for the folder is printed at the start as on Claude Code, but nothing names a file written outside it.
+
+## Update
+
+```
+codex plugin marketplace upgrade kaizen
+codex plugin add kaizen@kaizen
+```
+
+`codex plugin list` does not say that a newer version exists. Adding the plugin again installs the newest one and removes the old copy. Then start a new session.
+
+## Related
+
+- [Hosts](../concepts/hosts.md) — what differs from Claude Code and Antigravity, and switching hosts mid-work.
+- [What is proven](../reference/status.md) — what has run for real on Codex.

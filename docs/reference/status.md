@@ -16,6 +16,14 @@ Version 1.0.0 rewrote every skill. What earlier versions proved was proved on te
 | Hook file (2.4.0) | `claude plugin validate` lists the three hooks from `hooks/claude-code.json`, and a headless session on Claude Code 2.1.332 received the rules from a copy loaded with `--plugin-dir` |
 | Output folder (2.2.0) | Its self-check passes on Windows. Sessions on Claude Code 2.1.332 on Windows used the right folder in a repo, a worktree (a plain file, a script and a subagent), an Orca folder workspace and a plain folder outside Orca, on Haiku, and in a repo on Opus 5.5 with a user `CLAUDE.md` still holding the old `Output` line. `Write` from a worktree into the repo's folder drew the hook's note. Unset, files stayed in the project. An earlier draft with one folder for all was kept by Haiku, Sonnet 5.5 and Opus 5.5, by file, script and subagent, and by an icon-extraction task like the one that left files at a drive root |
 
+## Proven on Codex
+
+| What | How it was seen |
+|---|---|
+| Install (2.6.0) | On `codex-cli` 0.172.0 on Windows, `codex plugin marketplace add` of a local folder read `.claude-plugin/marketplace.json`, and `codex plugin add kaizen@kaizen` installed the version of `.codex-plugin/plugin.json`. Adding it again after a version bump replaced the old copy |
+| Skills (2.6.0) | `codex debug prompt-input` listed the eight skills as `kaizen:<name>` |
+| Working rules (2.6.0) | A `codex exec` session, run with `--dangerously-bypass-hook-trust`, held the rules as a developer message equal to `hooks/rules.md` character for character. The hook ran in Windows PowerShell 5.1, with the session's folder as its working folder |
+
 ## Proven on Antigravity
 
 | What | How it was seen |
@@ -43,9 +51,12 @@ Version 1.0.0 rewrote every skill. What earlier versions proved was proved on te
 - **`Quota` on a Pro plan.**
 - **The 2.3.0 performance rules.** The index, key and RLS lines of `db-ops`, the performance sections of `logic-build` and `ui-build`, and the three checks they add — the index test, the query guard and the bundle budget — were written on the maintainer's word from published catalogs, not from a miss seen in an app here, and have run in no session.
 - **The 2.4.0 listing fields on Antigravity.** The logo, display name and suggested prompts were read by the validator only; the plugin is not submitted to Antigravity's marketplace.
+- **The 2.6.0 `Workers` rule.** No session has yet been seen handing a worker a checklist, or checking a worker's report against one.
+- **Codex beyond the first run.** Trusting the hook in `/hooks` and whether that trust survives an update; the install from the GitHub URL; the hook's `command` on Linux and macOS (only run under Git Bash); an interactive session reading the rules; the output folder on Codex.
 - **The 2.2.0 output folder** on Linux and macOS (only the hook command under `dash` and the path logic under Node's POSIX rules were run), in the Claude desktop app, in a workspace Orca created itself, and split per repo in a real Antigravity session. The `Write` note was seen on Haiku only.
 
 ## Related
 
 - [How it works](../concepts/how-it-works.md)
+- [Codex](../guide/codex.md)
 - [Antigravity](../guide/antigravity.md)

@@ -1,6 +1,6 @@
 # kaizen
 
-`kaizen` is a plugin for Claude Code and Antigravity: eight standalone skills for building an app with an agent. Two interviews write an app's documents and its design, five sets of rules load as a session builds, and one prints help; on Claude Code and the Antigravity CLI, ten working rules reach every session through one hook that only prints them. Nothing is enforced: every rule is text you can waive in chat.
+`kaizen` is a plugin for Claude Code, Codex and Antigravity: eight standalone skills for building an app with an agent. Two interviews write an app's documents and its design, five sets of rules load as a session builds, and one prints help; on Claude Code, Codex and the Antigravity CLI, eleven working rules reach every session through one hook that only prints them. Nothing is enforced: every rule is text you can waive in chat.
 
 The name is *kaizen*, Japanese for continuous improvement.
 
@@ -13,13 +13,20 @@ Claude Code:
 /plugin install kaizen@kaizen
 ```
 
+Codex:
+
+```
+codex plugin marketplace add rapidkaizen-cloud/kaizen
+codex plugin add kaizen@kaizen
+```
+
 Antigravity:
 
 ```
 agy plugin install https://github.com/rapidkaizen-cloud/kaizen
 ```
 
-Requirements and optional design skills: [Claude Code](docs/start/install.md), [Antigravity](docs/guide/antigravity.md).
+Requirements and optional design skills: [Claude Code](docs/start/install.md), [Codex](docs/guide/codex.md), [Antigravity](docs/guide/antigravity.md).
 
 ## Use
 

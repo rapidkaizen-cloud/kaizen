@@ -1,14 +1,14 @@
 # Rules hook
 
-Prints the ten working rules into every Claude Code session and subagent, and every conversation of the Antigravity CLI, in every repo on a machine that has the plugin — and, where you set an output folder, the rule for it.
+Prints the eleven working rules into every Claude Code session and subagent, every Codex session, and every conversation of the Antigravity CLI, in every repo on a machine that has the plugin — and, where you set an output folder, the rule for it.
 
 | | |
 |---|---|
-| Kind | Hook — `SessionStart` (startup, resume, clear, compact), `SubagentStart` and `PostToolUse` on `Write` on Claude Code; `PreInvocation` on Antigravity |
-| Prints | `hooks/rules.md`, about 1,900 characters. With `KAIZEN_OUTPUT_DIR` set, `hooks/output.md` after it, about 700 characters |
+| Kind | Hook — `SessionStart` (startup, resume, clear, compact), `SubagentStart` and `PostToolUse` on `Write` on Claude Code; `SessionStart` on Codex; `PreInvocation` on Antigravity |
+| Prints | `hooks/rules.md`, about 2,100 characters. With `KAIZEN_OUTPUT_DIR` set, `hooks/output.md` after it, about 700 characters |
 | Refuses | Nothing. It never holds, asks or blocks, and ends without an error on every path |
 | Needs | Node on `PATH`. Without it the hook prints nothing |
-| Source | `hooks/claude-code.json` (Claude Code), `hooks.json` (Antigravity), `hooks/rules.js`; self-check `hooks/test_rules.py` |
+| Source | `hooks/claude-code.json` (Claude Code), `hooks/codex.json` (Codex), `hooks.json` (Antigravity), `hooks/rules.js`; self-check `hooks/test_rules.py` |
 
 ## When it prints
 
@@ -17,6 +17,7 @@ Prints the ten working rules into every Claude Code session and subagent, and ev
 | Any project, whatever its `AGENTS.md` or `CLAUDE.md` holds | Prints the rules |
 | `.kaizen-rules-off` in the project folder or a folder above it | Nothing, the output folder included |
 | A subagent starting | The same as for its session |
+| A Codex session | Prints the rules once you have trusted the hook in `/hooks`; nothing before that |
 | An Antigravity conversation | Prints once, before its first model call, as a step that stays in the conversation; never again in that conversation |
 | `KAIZEN_OUTPUT_DIR` set | Adds the output folder of this session to what it prints |
 | `KAIZEN_OUTPUT_DIR` set, and `Write` creates a file outside that folder | Tells the session the file's path and asks it to move the file there if it was made for you. Claude Code only |
@@ -36,7 +37,7 @@ Orca is recognized by an environment variable that starts with `ORCA_`.
 
 To turn it on:
 
-1. **Add the variable to the `env` block of `~/.claude/settings.json`**, as `"KAIZEN_OUTPUT_DIR": "<the folder>"`. On Antigravity, set it in the system environment instead.
+1. **Add the variable to the `env` block of `~/.claude/settings.json`**, as `"KAIZEN_OUTPUT_DIR": "<the folder>"`. On Codex and Antigravity, set it in the system environment instead.
 2. **Start a new session.** A running one keeps what it was given at its start.
 
 To turn it off, delete the variable. In one repo, `.kaizen-rules-off` turns off the output folder with the rules.
@@ -57,6 +58,7 @@ Delete the file to turn the hook back on. A session that is already running keep
 ## What it does not cover
 
 - **A machine without the plugin.** The rules live in the plugin, not in the repo: a teammate gets them by installing `kaizen`.
+- **Codex before you trust the hook.** Codex skips a plugin's hook until it is reviewed in `/hooks`. See [Run on Codex](../guide/codex.md#trust-the-hook).
 - **Antigravity outside the CLI.** Reports say the IDE and the desktop app run no hook. See [Hosts](../concepts/hosts.md).
 - **Enforcement.** The rules reach the session as text. A session that skips one is stopped by nothing.
 - **Files a script writes.** The hook sees only `Write`, and only after the file exists: a file a shell command saves elsewhere is kept in place by the rule's text alone.
@@ -66,5 +68,5 @@ Delete the file to turn the hook back on. A session that is already running keep
 
 ## Related
 
-- [Working rules](../concepts/working-rules.md) — the ten lines, and how to waive or change one.
+- [Working rules](../concepts/working-rules.md) — the eleven lines, and how to waive or change one.
 - [How it works](../concepts/how-it-works.md) — what loads when.

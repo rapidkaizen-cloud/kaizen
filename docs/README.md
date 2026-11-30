@@ -1,6 +1,6 @@
 # kaizen docs
 
-`kaizen` is eight standalone skills for building an app with an agent, and ten working rules that a hook prints into every session. These pages are for the people who install it. What an agent obeys is in `skills/`; nothing here is a rule, and where a page and a skill disagree the skill is right and the page is the defect.
+`kaizen` is eight standalone skills for building an app with an agent, and eleven working rules that a hook prints into every session. These pages are for the people who install it. What an agent obeys is in `skills/`; nothing here is a rule, and where a page and a skill disagree the skill is right and the page is the defect.
 
 New here: [Overview](start/overview.md), then [Install](start/install.md), then [Quickstart](start/quickstart.md).
 
@@ -17,9 +17,9 @@ New here: [Overview](start/overview.md), then [Install](start/install.md), then 
 | Page | Holds |
 |---|---|
 | [How it works](concepts/how-it-works.md) | What loads when, and what it means that nothing is enforced |
-| [Working rules](concepts/working-rules.md) | The ten lines the hook prints, and how to waive or change one |
+| [Working rules](concepts/working-rules.md) | The eleven lines the hook prints, and how to waive or change one |
 | [Documents](concepts/documents.md) | The files an app repo keeps, and what gets each one written |
-| [Hosts](concepts/hosts.md) | What differs between Claude Code and Antigravity |
+| [Hosts](concepts/hosts.md) | What differs between Claude Code, Codex and Antigravity |
 
 ## Guides
 
@@ -32,6 +32,7 @@ New here: [Overview](start/overview.md), then [Install](start/install.md), then 
 | [Clean up on a schedule](guide/scheduled-cleanup.md) | A report of dead code, duplication and large functions, then one cleanup session |
 | [Run on a Pro plan](guide/pro-plan.md) | Four settings of your machine that decide what a session costs |
 | [Update the plugin](guide/update.md) | Updating, moving to 1.0.0, and the two older moves |
+| [Run on Codex](guide/codex.md) | Install, trusting the hook, update, and what is absent there |
 | [Run on Antigravity](guide/antigravity.md) | Install, update, and what is absent there |
 | [Maintain app repos](guide/maintain-app-repos.md) | What a repo started under an older version still carries |
 

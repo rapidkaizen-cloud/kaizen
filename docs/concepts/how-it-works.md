@@ -6,7 +6,7 @@
 
 | When | What the session gets | From |
 |---|---|---|
-| A session starts | The repo's `AGENTS.md` | The repo; Antigravity reads it, Claude Code through the `@AGENTS.md` line of `CLAUDE.md` |
+| A session starts | The repo's `AGENTS.md` | The repo; Codex and Antigravity read it, Claude Code through the `@AGENTS.md` line of `CLAUDE.md` |
 | A session or subagent starts | The [working rules](working-rules.md) | The plugin's [hook](../reference/rules-hook.md) |
 | A session starts | The plugin's skills in the host's skill list | The plugin |
 | The work matches a skill, or you run its command | That skill's one file | The plugin |
@@ -31,6 +31,6 @@ For an app that runs in production, keep the protections that do not depend on a
 
 ## Related
 
-- [Working rules](working-rules.md) — the ten lines, and how to waive or change one.
+- [Working rules](working-rules.md) — the eleven lines, and how to waive or change one.
 - [Documents](documents.md) — the files a skill reads where they exist.
 - [What is proven](../reference/status.md) — what has run for real since the rebuild.
