@@ -3,7 +3,7 @@
 Two commands in a terminal and one review inside Codex, once per machine, and the eight skills and the working rules are there in every folder `codex` opens. For Claude Code, see [Install](../start/install.md).
 
 > [!NOTE]
-> Seen on `codex-cli` 0.172.0 on Windows, installed from a local folder. [What is proven](../reference/status.md) says what has not been seen.
+> Seen on `codex-cli` 0.172.0 on Windows, installed from a local folder and from GitHub. [What is proven](../reference/status.md) says what has not been seen.
 
 ## Before you start
 
@@ -49,7 +49,9 @@ codex plugin marketplace upgrade kaizen
 codex plugin add kaizen@kaizen
 ```
 
-`codex plugin list` does not say that a newer version exists. Adding the plugin again installs the newest one and removes the old copy. Then start a new session.
+`codex plugin list` does not say that a newer version exists. Adding the plugin again installs the newest one and removes the old copy.
+
+After every update, trust the hook again as in [Trust the hook](#trust-the-hook), and start a new session. Codex skips the hook of a new version, even when the hook itself did not change: the skills are there, the working rules are not.
 
 ## Related
 
