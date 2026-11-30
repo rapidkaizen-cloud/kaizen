@@ -14,6 +14,15 @@ A new version reaches a session only after the machine has pulled it and the hos
 
 Then restart Claude Code. Nothing reaches a session before the restart.
 
+## On Codex
+
+```
+codex plugin marketplace upgrade kaizen
+codex plugin add kaizen@kaizen
+```
+
+Adding it again installs the newest version and removes the old copy. Then start a new session.
+
 ## On Antigravity
 
 ```

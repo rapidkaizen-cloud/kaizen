@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-check rules.js, hooks.json and hooks/claude-code.json: the rules are printed in every project,
+"""Self-check rules.js, hooks.json, hooks/claude-code.json and hooks/codex.json: the rules are printed in every project,
 whatever its CLAUDE.md holds, once per conversation on Antigravity, and nothing is printed,
 with exit 0, where the repo turned the hook off or where Node is missing. Every folder name
 holds a space.
@@ -28,6 +28,7 @@ def run(project, *args, cwd=None, script=HOOKS / "rules.js"):
 
 
 def printed(out, event="SessionStart"):
+    assert out.isascii(), "Windows PowerShell re-encodes any other byte"
     o = json.loads(out)["hookSpecificOutput"]
     assert o == {"hookEventName": event, "additionalContext": RULES}, o
     return True
@@ -101,6 +102,17 @@ def main():
                 env["PATH"] = str(t / "no node here")
                 p = subprocess.run([bash, "-c", cmd], capture_output=True, text=True, encoding="utf-8", env=env)
                 assert (p.returncode, p.stdout, p.stderr) == (0, "", ""), "Node missing: silent"
+
+            # Codex runs `command` in sh, and `commandWindows` in Windows PowerShell.
+            h = json.loads((HOOKS / "codex.json").read_text(encoding="utf-8"))["hooks"]["SessionStart"][0]["hooks"][0]
+            env = {k: v for k, v in os.environ.items() if k != "CLAUDE_PROJECT_DIR"}
+            env["PLUGIN_ROOT"] = str(plugin)
+            runs = [[bash, "-c", h["command"]]]
+            if shutil.which("powershell"):
+                runs.append(["powershell", "-NoProfile", "-Command", h["commandWindows"]])
+            for args in runs:
+                p = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", env=env, cwd=bare)
+                assert p.returncode == 0 and printed(p.stdout), (args[0], p.returncode, p.stderr)
 
         # The output folder: nothing while unset; once set, printed and checked.
         out = t / "my output"

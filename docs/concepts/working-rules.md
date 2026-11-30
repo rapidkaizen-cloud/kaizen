@@ -1,12 +1,12 @@
 # Working rules
 
-Ten lines of text tell every session how to work, and each one holds until you waive it, in chat or in the repo's `AGENTS.md`.
+Eleven lines of text tell every session how to work, and each one holds until you waive it, in chat or in the repo's `AGENTS.md`.
 
 ## Where they come from
 
-The plugin's [hook](../reference/rules-hook.md) prints them into every Claude Code session and subagent, and every conversation of the Antigravity CLI, in every repo on a machine that has the plugin. A repo keeps no copy: its `AGENTS.md` holds only what is true of that app, its own rules included, and its `CLAUDE.md` holds `@AGENTS.md` and what Claude Code alone reads. The exact text is in `hooks/rules.md`.
+The plugin's [hook](../reference/rules-hook.md) prints them into every Claude Code session and subagent, every Codex session, and every conversation of the Antigravity CLI, in every repo on a machine that has the plugin. A repo keeps no copy: its `AGENTS.md` holds only what is true of that app, its own rules included, and its `CLAUDE.md` holds `@AGENTS.md` and what Claude Code alone reads. The exact text is in `hooks/rules.md`.
 
-## The ten lines
+## The eleven lines
 
 | Line | What you will see a session do |
 |---|---|
@@ -19,6 +19,7 @@ The plugin's [hook](../reference/rules-hook.md) prints them into every Claude Co
 | `Closing` | Report per item what changed, each default it chose, and what you must do by hand |
 | `Corrections` | After fixing a mistake you corrected, offer to make it impossible: in the code's structure, a type, a lint, a test, and prose only last |
 | `Comments` | No comment that excuses a workaround or states a shortcut's limit, a `shortcut:` comment included: the root cause is fixed, or the rest is queued as owed work |
+| `Workers` | Hand another agent a task with its steps as a checklist, check its report against that checklist before calling the task done, and keep design, architecture and data decisions itself |
 | `Skills` | Load the `kaizen` skill for UI, SQL, logic, a document or a page before that kind of work |
 
 ## Nothing enforces them
@@ -29,7 +30,7 @@ A session that skips a line is stopped by nothing. `Git` and `Data` are the two 
 
 - **For one session**, say so in chat: "push without asking in this session".
 - **For one repo, for good**, write it in that repo's `AGENTS.md`, under `## Rules for this app only`: "In this repo, push without asking." A session reads that file beside the rules, and the rules give way to it.
-- **All ten, in one repo**: an empty `.kaizen-rules-off` at its root. See [Rules hook](../reference/rules-hook.md#turn-it-off-in-one-repo).
+- **All eleven, in one repo**: an empty `.kaizen-rules-off` at its root. See [Rules hook](../reference/rules-hook.md#turn-it-off-in-one-repo).
 
 ## After a plugin update
 

@@ -2,6 +2,44 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.7.0] - 2026-11-30
+
+On the maintainer's direct word, `kaizen` now reaches agents that have no plugin of it.
+
+### Added
+
+- `scripts/setup_agents.js` installs the eight skills and the working rules on Gemini CLI, OpenCode, Cursor CLI, Amp, Crush, Copilot CLI, Goose and Kiro.
+  - It finds those agents on `PATH`, or takes them from `--agents`.
+  - It copies the plugin once to `~/.kaizen` and copies the skills into each agent's user skills folder. Each copied skill ends with a line that points it at `~/.kaizen`.
+  - It writes the working rules as a marked block into each agent's user instruction file, keeping the rest of the file.
+  - `--dry-run` lists what it would write. `--remove` deletes only what it wrote.
+  - A self-check runs it in a throwaway home folder.
+- `docs/guide/other-agents.md`: which folder and file each agent gets, update, removal, and what is absent there.
+
+To act on:
+
+- On a machine with one of those agents, ask a session to run `node <plugin folder>/scripts/setup_agents.js --dry-run`, then without the flag. Run it again after every update.
+
+## [kaizen 2.6.0] - 2026-11-30
+
+Codex is a third host, and a working rule for handing work to another agent, both on the maintainer's direct word: a coordinator session can hand steps to a Codex worker, and that worker now gets the skills and the working rules.
+
+### Added
+
+- `.codex-plugin/plugin.json`: Codex installs the eight skills and the hook from it, through `codex plugin marketplace add rapidkaizen-cloud/kaizen` and `codex plugin add kaizen@kaizen`. Its version matches the other two manifests, and `.githooks/pre-commit` refuses a commit where they differ.
+- `hooks/codex.json`: a `SessionStart` hook that prints the working rules into every Codex session, with a `command` for `sh` and a `commandWindows` for Windows PowerShell, where Codex runs hooks on Windows. Codex skips it until it is trusted in `/hooks`.
+- `Workers`, the eleventh working rule: a task handed to another agent carries the checklist of its steps, its report is checked against that checklist before the task is marked done, and design, architecture and data decisions stay with the session that hands it over.
+- `docs/guide/codex.md`: install, trusting the hook, update, and what is absent on Codex.
+
+### Changed
+
+- `hooks/rules.js` prints its JSON in ASCII only, non-ASCII characters escaped, because Windows PowerShell re-encodes any other byte. Claude Code and Antigravity read the same text as before.
+
+To act on:
+
+- On a machine with Codex: install as in `docs/guide/codex.md`, then trust the hook in `/hooks`.
+- Nothing on Claude Code or Antigravity: the new rule arrives with the update.
+
 ## [kaizen 2.5.0] - 2026-11-28
 
 A repo's own rules live in one file, `AGENTS.md`, on the maintainer's direct word, because each agent reads one file: Antigravity reads `AGENTS.md` and never `CLAUDE.md`, and Claude Code reads `AGENTS.md` only through an `@AGENTS.md` import when `CLAUDE.md` exists. Two copies drift apart.

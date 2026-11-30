@@ -3,18 +3,20 @@
 # /plugin update compares version numbers only, so an unbumped change never reaches the cache.
 m=".claude-plugin/plugin.json"
 staged=$(git diff --cached --name-only)
-if echo "$staged" | grep -qE '^(skills|scripts|hooks)/|^(hooks|plugin)\.json$|^\.claude-plugin/plugin\.json$'; then
+if echo "$staged" | grep -qE '^(skills|scripts|hooks)/|^(hooks|plugin)\.json$|^\.(claude|codex)-plugin/plugin\.json$'; then
   if ! git diff --cached -U0 -- "$m" | grep -q '^+[[:space:]]*"version"'; then
     echo "pre-commit: the plugin changed but the version in $m did not." >&2
     exit 1
   fi
 fi
-# Refuse two manifests that disagree: Antigravity reads plugin.json, Claude Code reads $m.
+# Refuse manifests that disagree: Antigravity reads plugin.json, Codex .codex-plugin/plugin.json, Claude Code $m.
 ver() { git show ":$1" 2>/dev/null | sed -n 's/.*"version"[^"]*"\([^"]*\)".*/\1/p'; }
-if [ "$(ver plugin.json)" != "$(ver "$m")" ]; then
-  echo "pre-commit: the version in plugin.json ($(ver plugin.json)) differs from $m ($(ver "$m"))." >&2
-  exit 1
-fi
+for other in plugin.json .codex-plugin/plugin.json; do
+  if [ "$(ver "$other")" != "$(ver "$m")" ]; then
+    echo "pre-commit: the version in $other ($(ver "$other")) differs from $m ($(ver "$m"))." >&2
+    exit 1
+  fi
+done
 # Refuse a new version with no entry of its own in CHANGELOG.md: `norms-help` prints
 # that entry to whoever asks what changed.
 if git diff --cached -U0 -- "$m" | grep -q '^+[[:space:]]*"version"'; then
