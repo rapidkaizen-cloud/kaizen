@@ -2,6 +2,18 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.8.0] - 2026-11-30
+
+On the maintainer's direct word, the `Workers` rule now picks the model a handed-over task runs on, so a coordinator spends less of its quota.
+
+### Changed
+
+- `Workers` hands a task to the cheapest model that can do it: on Claude, Haiku to search and read, Sonnet for mechanical edits and tests. The checklist, the check of the report against it, and keeping design, architecture and data decisions are unchanged.
+
+To act on:
+
+- Nothing. The next session gets the rule.
+
 ## [kaizen 2.7.0] - 2026-11-30
 
 On the maintainer's direct word, `kaizen` now reaches agents that have no plugin of it.
