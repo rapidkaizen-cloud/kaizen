@@ -23,6 +23,7 @@ Version 1.0.0 rewrote every skill. What earlier versions proved was proved on te
 | Install (2.6.0) | On `codex-cli` 0.172.0 on Windows, `codex plugin marketplace add` of a local folder read `.claude-plugin/marketplace.json`, and `codex plugin add kaizen@kaizen` installed the version of `.codex-plugin/plugin.json`. Adding it again after a version bump replaced the old copy |
 | Skills (2.6.0) | `codex debug prompt-input` listed the eight skills as `kaizen:<name>` |
 | Working rules (2.6.0) | A `codex exec` session, run with `--dangerously-bypass-hook-trust`, held the rules as a developer message equal to `hooks/rules.md` character for character. The hook ran in Windows PowerShell 5.1, with the session's folder as its working folder |
+| Hook trust (2.6.0) | The `SessionStart` hook of `kaizen@kaizen` was trusted alone in the interactive `/hooks` screen; a `codex exec` session without the bypass flag then quoted the rules' heading and the `Workers` line. Before the trust, the same question got `NONE` |
 
 ## Proven on Antigravity
 
@@ -52,7 +53,7 @@ Version 1.0.0 rewrote every skill. What earlier versions proved was proved on te
 - **The 2.3.0 performance rules.** The index, key and RLS lines of `db-ops`, the performance sections of `logic-build` and `ui-build`, and the three checks they add — the index test, the query guard and the bundle budget — were written on the maintainer's word from published catalogs, not from a miss seen in an app here, and have run in no session.
 - **The 2.4.0 listing fields on Antigravity.** The logo, display name and suggested prompts were read by the validator only; the plugin is not submitted to Antigravity's marketplace.
 - **The 2.6.0 `Workers` rule.** No session has yet been seen handing a worker a checklist, or checking a worker's report against one.
-- **Codex beyond the first run.** Trusting the hook in `/hooks` and whether that trust survives an update; the install from the GitHub URL; the hook's `command` on Linux and macOS (only run under Git Bash); an interactive session reading the rules; the output folder on Codex.
+- **Codex beyond the first run.** Whether the hook's trust survives an update; the install from the GitHub URL; the hook's `command` on Linux and macOS (only run under Git Bash); an interactive session reading the rules; the output folder on Codex.
 - **The 2.2.0 output folder** on Linux and macOS (only the hook command under `dash` and the path logic under Node's POSIX rules were run), in the Claude desktop app, in a workspace Orca created itself, and split per repo in a real Antigravity session. The `Write` note was seen on Haiku only.
 
 ## Related

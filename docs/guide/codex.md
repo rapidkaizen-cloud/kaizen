@@ -26,8 +26,8 @@ The copy lands in `~/.codex/plugins/cache/kaizen/kaizen/<version>`. Codex reads 
 
 Codex skips a plugin's hook until you review it, so the working rules stay out of every session until you do.
 
-1. **Start `codex`** in any folder.
-2. **Type `/hooks`** and trust the `SessionStart` hook of `kaizen`.
+1. **Start `codex`** in any folder. It shows `Hooks need review`; choose `Review hooks`, or type `/hooks` later.
+2. **Open `SessionStart`**, select the hook whose `Source` is `Plugin - kaizen@kaizen`, and press `t`. Its `Trust` line reads `Trusted`. Other hooks on the list are yours, from `~/.codex/hooks.json`; trust them only if you mean to.
 3. **Start a new session.** The rules reach a session when it starts.
 
 ## Check that it loaded
