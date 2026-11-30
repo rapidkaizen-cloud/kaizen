@@ -2,6 +2,18 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.8.1] - 2026-11-30
+
+On the maintainer's direct word, a cheaper worker now has to prove each step it reports, so handing work down does not lower what reaches the coordinator.
+
+### Changed
+
+- `Workers` asks the worker's report for evidence on each step of the checklist: command output, diff stat, test result. The session that handed the task over checks every step against that evidence and reruns the check itself where the evidence is missing or contradicts the report. The cheapest model stays the default, and the rule holds the same way when the task goes to Codex or Antigravity.
+
+To act on:
+
+- Nothing. The next session gets the rule.
+
 ## [kaizen 2.8.0] - 2026-11-30
 
 On the maintainer's direct word, the `Workers` rule now picks the model a handed-over task runs on, so a coordinator spends less of its quota.
