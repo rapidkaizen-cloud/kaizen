@@ -2,6 +2,19 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.10.1] - 2026-11-30
+
+`claude plugin validate` passes with no warning.
+
+### Changed
+
+- `.claude-plugin/marketplace.json` describes the marketplace under `metadata.description`.
+- The maintainers' `CLAUDE.md` moved from the repo root to `.claude/CLAUDE.md`: the repo root is the plugin root, where Claude Code never loads a `CLAUDE.md`. A session in this repo still reads it as project instructions.
+
+To act on:
+
+- Nothing in an app repo.
+
 ## [kaizen 2.10.0] - 2026-11-30
 
 On the maintainer's word, the rule 2.9.0 set for `unslop` now holds for every installed design skill: its floor outranks `DESIGN.md`, its taste never does.

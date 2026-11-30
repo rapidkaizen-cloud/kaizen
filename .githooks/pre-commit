@@ -28,6 +28,6 @@ if git diff --cached -U0 -- "$m" | grep -q '^+[[:space:]]*"version"'; then
 fi
 # A warning, never a refusal: most changes to a skill leave what a user meets as it was.
 if echo "$staged" | grep -qE '^(skills|scripts|hooks)/' && ! echo "$staged" | grep -E '^docs/.+\.md$' | grep -qv '^docs/queue\.md$'; then
-  echo "pre-commit: the plugin changed and no page under docs/ did. If what a user meets changed, correct its page and amend (CLAUDE.md, docs/)." >&2
+  echo "pre-commit: the plugin changed and no page under docs/ did. If what a user meets changed, correct its page and amend (.claude/CLAUDE.md, docs/)." >&2
 fi
 exit 0
