@@ -6,7 +6,7 @@ The rules a session builds UI by: where a component comes from, its states, and 
 |---|---|
 | Kind | Skill — no command |
 | Loads when | A session creates or edits a component, touches a styling value, or writes on-screen text |
-| Reads | `DESIGN.md`, the shared component folder, an installed design skill for the part at hand, `modern-web-guidance` in a web app |
+| Reads | `DESIGN.md`, the shared component folder, an installed design skill for the part at hand, the signs list of `unslop` where installed, `modern-web-guidance` in a web app |
 | Source | `skills/ui-build/SKILL.md` |
 
 ## What you will see
@@ -35,6 +35,15 @@ The session says so once, then builds from the tokens and components the repo al
 
 Where `impeccable`, `frontend-design` or `ui-ux-pro-max` is installed, the session reads only the part for the component at hand. None is required.
 
+## Slop signs
+
+Where [`unslop`](https://github.com/heydamir/unslop) is installed, the session reads its signs list (purple gradients, glows, emoji icons, uppercase tracked labels, `transition-all` and the like) and nothing else of it. It is not required.
+
+- **A sign outranks `DESIGN.md`.** Nothing it builds shows one, even where `DESIGN.md` asks for it, because a look picked from too little research often holds one. The sizes and values in unslop's fixes never outrank `DESIGN.md`; only the sign does.
+- **A `DESIGN.md` line that asks for a sign is corrected** in the same commit as the fix, and named at the close as a line you can cancel.
+- **You can keep a sign.** Say so after the session names it; it becomes a line under `## Do's and Don'ts` in `DESIGN.md` that marks the sign as waived, and no later session fixes it.
+- **A sign in code outside the change is reported** as a finding that names `unslop`, never fixed inside other work.
+
 ## Web guidance
 
 Where `modern-web-guidance` is installed and the app is a web app, the session follows its guide for how a new component, or client-side CSS or JS, uses a browser feature — never to replace a component your repo or its library has, and never against `DESIGN.md`. It is not required: see [Install](../start/install.md#recommended-for-a-web-app).
@@ -42,7 +51,7 @@ Where `modern-web-guidance` is installed and the app is a web app, the session f
 ## What it does not cover
 
 - **Existing copy that breaks a rule.** It is reported as a finding, never rewritten inside other work.
-- **The design itself.** `DESIGN.md` wins over every other source of taste, and [design-settle](design-settle.md) writes it.
+- **The design itself.** `DESIGN.md` wins over every other source of taste but a slop sign, and [design-settle](design-settle.md) writes it.
 
 The writing rules are adapted from the `better-writing` skill of [jakubkrehel/skills](https://github.com/jakubkrehel/skills) (MIT).
 

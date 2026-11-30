@@ -2,6 +2,24 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.9.0] - 2026-11-30
+
+On the maintainer's word, because a look picked from too little research often holds slop, the slop signs of `unslop` now outrank `DESIGN.md` wherever `unslop` is installed.
+
+### Added
+
+- `ui-build` reads only the signs list of `unslop` (`references/signs.md`) and builds no element that shows a sign. A `DESIGN.md` line that asks for one is corrected in the same commit and named at the close as a line the user can cancel. A sign in code outside the change is a finding that names `unslop`.
+- `design-settle` draws no sign in a frame, names a sign and its fix before drawing a pick or mix that asks for one, and names each sign of an existing `DESIGN.md` at the round of questions.
+- The user keeps a sign only by explicit word after it is named. `DESIGN.md` records it under `## Do's and Don'ts` as waived, and later sessions leave it alone.
+
+### Changed
+
+- `DESIGN.md` wins over every source of taste but a slop sign. The sizes and values in unslop's fixes, its token defaults and its passes never apply; only the sign does.
+
+To act on:
+
+- Nothing. Without `unslop` installed, nothing changes. To use it: `/plugin marketplace add heydamir/unslop`, then `/plugin install unslop@heydamir`.
+
 ## [kaizen 2.8.2] - 2026-11-30
 
 On the maintainer's word, after a test where a new subagent spent nearly all its tokens loading its context before the first step, a session keeps a small task to itself.

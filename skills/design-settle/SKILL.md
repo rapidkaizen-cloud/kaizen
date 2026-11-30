@@ -54,7 +54,7 @@ Ask in one round, two at most, and skip what the documents already answer:
 - **Copy voice**: formal or casual, in the app's language.
 
 - **No styling stack recorded → ask it in the same round**, recommending the frontend's own default.
-- **A `DESIGN.md` already written → ask what must change.** What the user does not name stays.
+- **A `DESIGN.md` already written → ask what must change.** What the user does not name stays, except a line that asks for a slop sign of Step 2 not recorded as waived, which you name with its fix in the same round.
 
 ## Step 2 — two frames
 
@@ -66,10 +66,12 @@ Draw the proving page twice, as `src/design-canvas/frame-a.html` and `frame-b.ht
 - **Make each frame hold at both widths of Step 1.**
 - **Name every CSS variable as the token it will become.**
 - **A design skill is installed (`impeccable`, `frontend-design`, `ui-ux-pro-max`) → read only its part for what you are drawing.** None is required, and none may write a file.
+- **`unslop` is installed → read only the `references/signs.md` beside its `SKILL.md`, and draw no sign listed there but one `DESIGN.md` records as waived**, its `Template look` group excepted; only the sign binds, never the values in its fix.
 
 Give both paths with one line of rationale each, and stop: `A`, `B`, a mix, or neither.
 
 - **A mix or a correction → apply it to the picked file and show it again**, until the user ratifies it.
+- **A pick, mix or correction that asks for a slop sign → name the sign and its fix before drawing**, and draw the sign only on the user's explicit word.
 - **Neither → ask what both miss, then draw one new pair.**
 - **In an app that already has pages, say at this stop that the tokens reach every page at once**, while the layout changes only on the proving page.
 
@@ -86,7 +88,7 @@ Give both paths with one line of rationale each, and stop: `A`, `B`, a mix, or n
 | `## Layout` | spacing base, desktop breakpoint, lowest supported width, density |
 | `## Elevation & Depth` · `## Shapes` | as ratified |
 | `## Components` | a table of component tokens; one icon family |
-| `## Do's and Don'ts` | only what the user ratified |
+| `## Do's and Don'ts` | only what the user ratified; each slop sign the user kept, as one line that names it as waived |
 | `## Page Composition` | the shell, the proving page by route, a table of page kinds |
 | `## Contrast` | each pair against 4.5:1 for text and 3:1 for non-text |
 

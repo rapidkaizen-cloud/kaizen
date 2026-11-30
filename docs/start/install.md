@@ -32,6 +32,7 @@ None is required, and a session never asks for one. Where one is installed, `des
 | `impeccable` | `npx impeccable install` |
 | `frontend-design` | `/plugin` |
 | `ui-ux-pro-max` | `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`, then `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill` |
+| `unslop` | `/plugin marketplace add heydamir/unslop`, then `/plugin install unslop@heydamir`. Only its list of slop signs is read, and a sign outranks `DESIGN.md` |
 
 ## Recommended for a web app
 
