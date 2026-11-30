@@ -19,7 +19,7 @@ The plugin's [hook](../reference/rules-hook.md) prints them into every Claude Co
 | `Closing` | Report per item what changed, each default it chose, and what you must do by hand |
 | `Corrections` | After fixing a mistake you corrected, offer to make it impossible: in the code's structure, a type, a lint, a test, and prose only last |
 | `Comments` | No comment that excuses a workaround or states a shortcut's limit, a `shortcut:` comment included: the root cause is fixed, or the rest is queued as owed work |
-| `Workers` | Hand another agent a task with its steps as a checklist, check its report against that checklist before calling the task done, and keep design, architecture and data decisions itself |
+| `Workers` | Hand another agent a task on the cheapest model that can do it — on Claude, Haiku to search and read, Sonnet for mechanical edits and tests — with its steps as a checklist and a report that gives evidence for each step (command output, diff stat, test result), check every step against its evidence and rerun the check itself where that evidence is missing or contradicts the report before calling the task done, and keep design, architecture and data decisions itself |
 | `Skills` | Load the `kaizen` skill for UI, SQL, logic, a document or a page before that kind of work |
 
 ## Nothing enforces them

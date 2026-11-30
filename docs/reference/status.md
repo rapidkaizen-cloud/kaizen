@@ -24,6 +24,8 @@ Version 1.0.0 rewrote every skill. What earlier versions proved was proved on te
 | Skills (2.6.0) | `codex debug prompt-input` listed the eight skills as `kaizen:<name>` |
 | Working rules (2.6.0) | A `codex exec` session, run with `--dangerously-bypass-hook-trust`, held the rules as a developer message equal to `hooks/rules.md` character for character. The hook ran in Windows PowerShell 5.1, with the session's folder as its working folder |
 | Hook trust (2.6.0) | The `SessionStart` hook of `kaizen@kaizen` was trusted alone in the interactive `/hooks` screen; a `codex exec` session without the bypass flag then quoted the rules' heading and the `Workers` line. Before the trust, the same question got `NONE` |
+| Install from GitHub (2.7.0) | With the local-folder marketplace removed, `codex plugin marketplace add rapidkaizen-cloud/kaizen` and `codex plugin add kaizen@kaizen` installed 2.7.0 and removed the 2.6.0 copy |
+| Trust after an update (2.7.0) | After the update from 2.6.0 to 2.7.0, with `hooks/codex.json` and `hooks/rules.js` unchanged, a Codex worker started by Orca listed the skills but held no rules, while the hook's script run by hand printed them. Once the hook was trusted again in `/hooks`, a `codex exec` session without the bypass flag quoted the rules' heading and the `Workers` line |
 
 ## Proven on Antigravity
 
@@ -53,8 +55,8 @@ Version 1.0.0 rewrote every skill. What earlier versions proved was proved on te
 - **The 2.3.0 performance rules.** The index, key and RLS lines of `db-ops`, the performance sections of `logic-build` and `ui-build`, and the three checks they add — the index test, the query guard and the bundle budget — were written on the maintainer's word from published catalogs, not from a miss seen in an app here, and have run in no session.
 - **The 2.4.0 listing fields on Antigravity.** The logo, display name and suggested prompts were read by the validator only; the plugin is not submitted to Antigravity's marketplace.
 - **The 2.7.0 setup for other agents.** `scripts/setup_agents.js` passes its self-check in a throwaway home folder, but it has not been run on Gemini CLI, OpenCode, Cursor, Amp, Crush, Copilot, Goose or Kiro. Each folder and file it writes comes from that agent's documentation, and the Windows paths of Crush and Goose were not checked.
-- **The 2.6.0 `Workers` rule.** No session has yet been seen handing a worker a checklist, or checking a worker's report against one.
-- **Codex beyond the first run.** Whether the hook's trust survives an update; the install from the GitHub URL; the hook's `command` on Linux and macOS (only run under Git Bash); an interactive session reading the rules; the output folder on Codex.
+- **The `Workers` rule.** No session has yet been seen handing a worker a checklist, checking a worker's report against one, since 2.8.0, picking Haiku or Sonnet for a step it hands over, or, since 2.8.1, rerunning a check whose evidence was missing or contradicted the report.
+- **Codex beyond the first run.** Which change drops the hook's trust — the version, the install path or the move from a local folder to GitHub, all three in the one update seen; the hook's `command` on Linux and macOS (only run under Git Bash); an interactive session reading the rules; the output folder on Codex.
 - **The 2.2.0 output folder** on Linux and macOS (only the hook command under `dash` and the path logic under Node's POSIX rules were run), in the Claude desktop app, in a workspace Orca created itself, and split per repo in a real Antigravity session. The `Write` note was seen on Haiku only.
 
 ## Related
