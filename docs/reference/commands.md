@@ -9,6 +9,7 @@ Every command `kaizen` gives you, and the skills that load without one.
 | Settle or change the look of an app | `/kaizen:design-settle` |
 | Stop the working rules being printed in one repo | An empty `.kaizen-rules-off` file at its root — see [Rules hook](rules-hook.md) |
 | Which version is running, what changed, which page explains a feature | `/kaizen:norms-help` |
+| Install or update the skills and rules on Gemini CLI, OpenCode, Cursor, Amp, Crush, Copilot, Goose or Kiro | `node <plugin folder>/scripts/setup_agents.js`, first with `--dry-run` — see [Run on other agents](../guide/other-agents.md) |
 
 Each command stands alone: none requires another, and none starts another when it ends. A session may also load one when you ask in your own words; the command is the sure way.
 

@@ -2,6 +2,24 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.7.0] - 2026-11-30
+
+On the maintainer's direct word, `kaizen` now reaches agents that have no plugin of it.
+
+### Added
+
+- `scripts/setup_agents.js` installs the eight skills and the working rules on Gemini CLI, OpenCode, Cursor CLI, Amp, Crush, Copilot CLI, Goose and Kiro.
+  - It finds those agents on `PATH`, or takes them from `--agents`.
+  - It copies the plugin once to `~/.kaizen` and copies the skills into each agent's user skills folder. Each copied skill ends with a line that points it at `~/.kaizen`.
+  - It writes the working rules as a marked block into each agent's user instruction file, keeping the rest of the file.
+  - `--dry-run` lists what it would write. `--remove` deletes only what it wrote.
+  - A self-check runs it in a throwaway home folder.
+- `docs/guide/other-agents.md`: which folder and file each agent gets, update, removal, and what is absent there.
+
+To act on:
+
+- On a machine with one of those agents, ask a session to run `node <plugin folder>/scripts/setup_agents.js --dry-run`, then without the flag. Run it again after every update.
+
 ## [kaizen 2.6.0] - 2026-11-30
 
 Codex is a third host, and a working rule for handing work to another agent, both on the maintainer's direct word: a coordinator session can hand steps to a Codex worker, and that worker now gets the skills and the working rules.

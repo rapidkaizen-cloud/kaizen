@@ -33,6 +33,7 @@ New here: [Overview](start/overview.md), then [Install](start/install.md), then 
 | [Run on a Pro plan](guide/pro-plan.md) | Four settings of your machine that decide what a session costs |
 | [Update the plugin](guide/update.md) | Updating, moving to 1.0.0, and the two older moves |
 | [Run on Codex](guide/codex.md) | Install, trusting the hook, update, and what is absent there |
+| [Run on other agents](guide/other-agents.md) | Gemini CLI, OpenCode, Cursor, Amp, Crush, Copilot, Goose and Kiro, through one script |
 | [Run on Antigravity](guide/antigravity.md) | Install, update, and what is absent there |
 | [Maintain app repos](guide/maintain-app-repos.md) | What a repo started under an older version still carries |
 
