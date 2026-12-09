@@ -3,7 +3,8 @@
 # /plugin update compares version numbers only, so an unbumped change never reaches the cache.
 m=".claude-plugin/plugin.json"
 staged=$(git diff --cached --name-only)
-if echo "$staged" | grep -qE '^(skills|scripts|hooks)/|^(hooks|plugin)\.json$|^\.(claude|codex)-plugin/plugin\.json$'; then
+# A merge's staged diff against HEAD holds the other branch's changes, which carry their own bump.
+if [ ! -f "$(git rev-parse --git-path MERGE_HEAD)" ] && echo "$staged" | grep -qE '^(skills|scripts|hooks)/|^(hooks|plugin)\.json$|^\.(claude|codex)-plugin/plugin\.json$'; then
   if ! git diff --cached -U0 -- "$m" | grep -q '^+[[:space:]]*"version"'; then
     echo "pre-commit: the plugin changed but the version in $m did not." >&2
     exit 1
