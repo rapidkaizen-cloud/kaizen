@@ -2,6 +2,24 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.13.0] - 2026-12-09
+
+On the maintainer's word, `kaizen` ships to three hosts as a plugin, Claude Code, Codex and Antigravity, and every other agent reads the app repo's `AGENTS.md`.
+
+### Removed
+
+- `scripts/setup_agents.js` and its self-check, the copy route for agents without a plugin: copies never updated by themselves, and it was never run on any of those agents.
+- The page `docs/guide/other-agents.md`.
+
+### Changed
+
+- The install guides for Codex and Antigravity say to install `antislop` on Claude Code only.
+
+To act on:
+
+- Nothing in an app repo.
+- Copies the script made earlier stay until you delete them by hand: `~/.kaizen`, the `kaizen` skill folders in each agent's skills folder, and the `<!-- kaizen:rules -->` block in each agent's instruction file.
+
 ## [kaizen 2.12.0] - 2026-12-09
 
 On the maintainer's word, kaizen follows an outside skill where it is the more mature one.

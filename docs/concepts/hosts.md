@@ -16,7 +16,7 @@ The same eight skills install on Claude Code, Codex and Antigravity; the working
 > [!NOTE]
 > Of 2.1.0, only the working rules were seen on Antigravity: on `agy` 1.3.3, installed from a folder. Which repo file it reads was seen on `agy` 1.5.16. Every other row of that column describes what the plugin ships, never what was seen. On Codex, the install, the skill list and the rules at a session's start were seen on `codex-cli` 0.172.0; the `Repo instructions` row is Codex's own documentation. See [What is proven](../reference/status.md).
 
-Gemini CLI, OpenCode, Cursor, Amp, Crush, Copilot CLI, Goose and Kiro have no plugin of `kaizen`: one script copies the skills and the working rules into their user folders. See [Run on other agents](../guide/other-agents.md).
+Every other agent — Cursor, Gemini CLI, Copilot CLI, OpenCode and the rest — reads what your app repo holds: its `AGENTS.md`, `docs/` and `DESIGN.md`. It gets no `kaizen` skills and no working rules. A model reached through a router or another provider, such as 9router, DeepSeek or NVIDIA, runs inside one of the three hosts and gets everything that host loads.
 
 ## Switching hosts mid-work
 
@@ -26,6 +26,5 @@ Nothing a skill writes belongs to one host: `AGENTS.md`, `docs/`, `DESIGN.md` an
 
 - [Install](../start/install.md) — Claude Code.
 - [Run on Codex](../guide/codex.md)
-- [Run on other agents](../guide/other-agents.md)
 - [Run on Antigravity](../guide/antigravity.md)
 - [Update the plugin](../guide/update.md)

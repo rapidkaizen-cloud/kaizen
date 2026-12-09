@@ -44,7 +44,7 @@ Codex skips a plugin's hook until you review it, so the working rules stay out o
 
 ## Optional design skills
 
-None is required: the same five as on Claude Code, read where installed.
+None is required: the same as on Claude Code but `antislop`, read where installed.
 
 | Skill | Install |
 |---|---|
@@ -52,9 +52,10 @@ None is required: the same five as on Claude Code, read where installed.
 | `frontend-design` | Copy `skills/frontend-design` from `anthropics/skills` to `~/.agents/skills/frontend-design/` |
 | `ui-ux-pro-max` | Copy `.claude/skills/ui-ux-pro-max` from its repo, with its `references/`, to `~/.agents/skills/ui-ux-pro-max/`. `uipro init` writes no `references/` |
 | `unslop` | `$skill-installer install https://github.com/heydamir/unslop/tree/main/skills/unslop` inside Codex, or copy `skills/unslop` from its repo, with its `references/`, to `~/.agents/skills/unslop/` |
-| `antislop` | Copy `skills/antislop` and `skills/antislop-ui` from `miqdadbadjuber/anti-slop` to `~/.agents/skills/`, side by side. A copied skill can be run by a session, which the [deny list](../start/install.md#optional-design-skills) prevents on Claude Code only |
 
 For one project only, copy to `.agents/skills/<name>/` in that project instead.
+
+Install `antislop` on Claude Code only: here its core can load by itself, because only Claude Code can deny its skills (`permissions.deny`).
 
 Two [engineering skills](../start/install.md#optional-engineering-skills) are optional too: copy `skills/engineering/diagnosing-bugs` and `skills/engineering/tdd` from `mattpocock/skills` to `~/.agents/skills/`.
 

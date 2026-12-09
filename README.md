@@ -26,7 +26,7 @@ Antigravity:
 agy plugin install https://github.com/rapidkaizen-cloud/kaizen
 ```
 
-Requirements and optional design skills: [Claude Code](docs/start/install.md), [Codex](docs/guide/codex.md), [Antigravity](docs/guide/antigravity.md). Gemini CLI, OpenCode, Cursor, Amp, Crush, Copilot, Goose and Kiro: [Run on other agents](docs/guide/other-agents.md).
+Requirements and optional design skills: [Claude Code](docs/start/install.md), [Codex](docs/guide/codex.md), [Antigravity](docs/guide/antigravity.md). Any other agent reads your app repo's `AGENTS.md`: see [Hosts](docs/concepts/hosts.md).
 
 ## Use
 
