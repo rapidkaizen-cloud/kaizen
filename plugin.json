@@ -1,7 +1,7 @@
 {
   "name": "kaizen",
   "displayName": "Kaizen",
-  "version": "2.14.1",
+  "version": "2.14.2",
   "description": "Skills for building an app with an agent: two interviews settle its docs and design, five rule sets guide the build, and a hook prints working rules.",
   "logo": "assets/logo.svg",
   "author": {

@@ -1,6 +1,6 @@
 {
   "name": "kaizen",
-  "version": "2.14.1",
+  "version": "2.14.2",
   "description": "Eight standalone skills for building an app with an agent: app-settle and design-settle decide what the app is and how it looks; build-flow, docs-format, ui-build, db-ops and logic-build carry the build rules; norms-help prints help. A hook prints eleven working rules into every session; it never refuses or blocks, and a repo's AGENTS.md waives or adds to them.",
   "skills": "./skills/",
   "hooks": "./hooks/codex.json"

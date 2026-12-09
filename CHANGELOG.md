@@ -2,6 +2,18 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.14.2] - 2026-12-09
+
+The `spacing` check release is merged onto 2.13.2.
+
+### Changed
+
+- No skill, script or rule changes: the version only follows the merge of `main` into the branch that adds the `spacing` check (2.14.0, 2.14.1).
+
+To act on:
+
+- Nothing in an app repo.
+
 ## [kaizen 2.14.1] - 2026-12-09
 
 The `spacing` check no longer fails a page for `margin-left:auto` in a flex row.
@@ -26,6 +38,89 @@ To act on:
 
 - Nothing in an app repo.
 - A `DESIGN.md` with no `spacing` tokens, or no `DESIGN.md`, shows `n/v spacing` on every row.
+
+## [kaizen 2.13.2] - 2026-12-09
+
+The eight skill descriptions, which every session loads, are pruned from 2,515 to 1,216 characters.
+
+### Changed
+
+- Each description keeps its leading word, its distinct triggers and, for `app-settle` and `design-settle`, "only when the user asks". Identity and process the skill body already carries are cut.
+
+To act on:
+
+- Nothing in an app repo.
+
+## [kaizen 2.13.1] - 2026-12-09
+
+Four faults found in review of 2.11.0 to 2.13.0, before release.
+
+### Fixed
+
+- `build-flow` counts a failing test only when it fails on what it checks, so a missing table no longer passes as a failing run: the migration of the tables comes first, with RLS on and no policy. The role-test stop in `build-flow` and `db-ops` applies after the policy.
+- `ui-build` reads a floor again once it has left the session's context, as after a compaction.
+- `ui-build` reads the copy items of the installed floors for an edit to on-screen text alone, which read none before.
+- `logic-build` has the forbidden and the permitted write as two tests, so it agrees with `tdd`'s one assertion per test.
+
+To act on:
+
+- Nothing in an app repo.
+
+## [kaizen 2.13.0] - 2026-12-09
+
+On the maintainer's word, `kaizen` ships to three hosts as a plugin, Claude Code, Codex and Antigravity, and every other agent reads the app repo's `AGENTS.md`.
+
+### Removed
+
+- `scripts/setup_agents.js` and its self-check, the copy route for agents without a plugin: copies never updated by themselves, and it was never run on any of those agents.
+- The page `docs/guide/other-agents.md`.
+
+### Changed
+
+- The install guides for Codex and Antigravity say to install `antislop` on Claude Code only.
+
+To act on:
+
+- Nothing in an app repo.
+- Copies the script made earlier stay until you delete them by hand: `~/.kaizen`, the `kaizen` skill folders in each agent's skills folder, and the `<!-- kaizen:rules -->` block in each agent's instruction file.
+
+## [kaizen 2.12.0] - 2026-12-09
+
+On the maintainer's word, kaizen follows an outside skill where it is the more mature one.
+
+### Added
+
+- `ui-build` and `design-settle` hold a floor from the optional `antislop` plugin: its hard gate, four of its quality locks and six items of its UI checklist, read by path. Its skills are never invoked.
+- With `antislop` installed, every invented number, name, row or quote is marked as a placeholder on the page.
+
+### Changed
+
+- Where `tdd` is installed, `logic-build` also holds each test to its `tests.md` and `mocking.md`, and says that a constraint, trigger or RPC is its rule's interface.
+- `build-flow` writes each test and sees it fail before the code it tests, and the report quotes the failing run.
+- A role test that misses stops a session only after its migration, in `build-flow` and `db-ops`.
+- `design-settle` frames ban lorem ipsum, where they banned every placeholder.
+
+To act on:
+
+- Nothing in an app repo. With `antislop` installed, deny its seven skills as [Install](docs/start/install.md#optional-design-skills) shows.
+
+## [kaizen 2.11.0] - 2026-12-09
+
+On the maintainer's word, a session pays for less text it does not use, and two engineering skills are read where installed.
+
+### Added
+
+- `build-flow` follows the phases of `diagnosing-bugs` where it is installed and a bug's cause is not plain from the report and one read of the code.
+- `logic-build` holds every test to the `Anti-patterns` section of `tdd` where it is installed, without its seam confirmation. Both skills come with the optional `mattpocock-skills` plugin.
+
+### Changed
+
+- `ui-build` reads a floor, or a design skill's part, only when a change adds or restyles a visible element, and once per session. An edit to on-screen text, logic or data reads none and prints no `Floor:` line.
+- On Claude Code the working rules are no longer printed into the built-in `Explore`, `Plan`, `web-fetch`, `claude-code-guide` and `statusline-setup` subagents.
+
+To act on:
+
+- Nothing in an app repo.
 
 ## [kaizen 2.10.1] - 2026-11-30
 

@@ -32,7 +32,7 @@ The copy lands in `~/.gemini/config/plugins/kaizen`.
 
 ## Optional design skills
 
-None is required: the same four as on Claude Code, read where installed.
+None is required: the same as on Claude Code but `antislop`, read where installed.
 
 | Skill | Install |
 |---|---|
@@ -40,6 +40,10 @@ None is required: the same four as on Claude Code, read where installed.
 | `frontend-design` | Copy its folder to `~/.gemini/config/skills/frontend-design/` |
 | `ui-ux-pro-max` | Copy the folder that holds its `SKILL.md`, with its `references/`, to `~/.gemini/config/skills/ui-ux-pro-max/` |
 | `unslop` | Copy the folder that holds its `SKILL.md`, with its `references/`, to `~/.gemini/config/skills/unslop/` |
+
+Install `antislop` on Claude Code only: here its core can load by itself, because only Claude Code can deny its skills (`permissions.deny`).
+
+Two [engineering skills](../start/install.md#optional-engineering-skills) are optional too: copy `skills/engineering/diagnosing-bugs` and `skills/engineering/tdd` from `mattpocock/skills` to `~/.gemini/config/skills/`.
 
 > [!NOTE]
 > A skill is found only as a folder of its own under `~/.gemini/config/skills/`. Under `~/.gemini/antigravity-cli/skills/`, or as a link to a folder elsewhere, it is never listed.

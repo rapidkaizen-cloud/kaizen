@@ -7,6 +7,7 @@ Run directly: python3 test_rules.py
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -94,6 +95,11 @@ def main():
             shutil.copytree(HOOKS, plugin / "hooks")
             hooks = json.loads((HOOKS / "claude-code.json").read_text(encoding="utf-8"))["hooks"]
             assert hooks["SessionStart"][0]["matcher"] == "startup|resume|clear|compact"
+            skips = re.compile(hooks["SubagentStart"][0]["matcher"])
+            for kind in ("Explore", "Plan", "web-fetch", "claude-code-guide", "statusline-setup"):
+                assert not skips.search(kind), kind
+            for kind in ("general-purpose", "claude", "Planner", "my:Explore"):
+                assert skips.search(kind), kind
             for event in ("SessionStart", "SubagentStart"):
                 cmd = hooks[event][0]["hooks"][0]["command"]
                 env = dict(os.environ, CLAUDE_PLUGIN_ROOT=str(plugin), CLAUDE_PROJECT_DIR=str(bare))

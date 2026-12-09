@@ -4,7 +4,7 @@ Eleven lines of text tell every session how to work, and each one holds until yo
 
 ## Where they come from
 
-The plugin's [hook](../reference/rules-hook.md) prints them into every Claude Code session and subagent, every Codex session, and every conversation of the Antigravity CLI, in every repo on a machine that has the plugin. A repo keeps no copy: its `AGENTS.md` holds only what is true of that app, its own rules included, and its `CLAUDE.md` holds `@AGENTS.md` and what Claude Code alone reads. The exact text is in `hooks/rules.md`.
+The plugin's [hook](../reference/rules-hook.md) prints them into every Claude Code session and every subagent but the built-in [read-only and setup ones](../reference/rules-hook.md#when-it-prints), every Codex session, and every conversation of the Antigravity CLI, in every repo on a machine that has the plugin. A repo keeps no copy: its `AGENTS.md` holds only what is true of that app, its own rules included, and its `CLAUDE.md` holds `@AGENTS.md` and what Claude Code alone reads. The exact text is in `hooks/rules.md`.
 
 ## The eleven lines
 

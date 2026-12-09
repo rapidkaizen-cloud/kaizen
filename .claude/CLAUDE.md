@@ -14,6 +14,8 @@ Skills here are read by other agents, not by humans. Write them as direct instru
 
 Keep every rule short. One rule is one imperative sentence. Give its reason in one clause, only when an agent would otherwise break the rule. Cut any paragraph that argues, defends, or restates. State each rule in one file only.
 
+Load `writing-for-agents` before editing a skill, hook text or any file an agent reads, where it is installed; where it and this file differ, this file wins.
+
 Write each skill as one `SKILL.md` with no `references/` folder, because a skill costs what a session reads to run it.
 
 Make every skill stand alone: it names no other skill, requires none, and runs in a repo where `docs/` and `DESIGN.md` are absent. The one exception is the last line of `hooks/rules.md`, which names five skills.
