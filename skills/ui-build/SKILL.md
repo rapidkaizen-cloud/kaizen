@@ -25,7 +25,8 @@ A floor is what a design skill rules out, or the threshold it sets, that a built
 | `ui-ux-pro-max` | the `CRITICAL` and `HIGH` rows of the priority table in its `SKILL.md`; on native or mobile UI also the `Pre-Delivery Checklist` of `references/pro-rules.md`, its items that run a search or read another file excepted |
 | `antislop` | under `## Delivery Gate (Mandatory)`: `Block 1: Hard Gate (absolute)`, its R-35 and R-37 questions excepted, each of the rest a ban; the R-11, R-15, R-16 and R-29 questions of `Block 4: Craftsmanship & Quality Locks`. In `../antislop-ui/SKILL.md`, the `UI Skill Checklist` items on decorative emoji, a pill above the H1, a coloured dot, invented numbers and rows, filler in fields and cells, and what empty, loading and error states say |
 
-- **Read a floor, or a design skill's part, only when the change adds or restyles a visible element** — a page, a component, layout, colour, type or motion; an edit to on-screen text, or to logic or data inside an existing component, reads none, and one already read this session is not read again.
+- **Read a floor, or a design skill's part, only when the change adds or restyles a visible element** — a page, a component, layout, colour, type or motion; an edit to logic or data inside an existing component reads none, and one still in context is not read again.
+- **An edit to on-screen text alone reads only the copy items of the floors**: the `## Copy` group of `unslop`'s `references/signs.md`, and the R-02, R-15 and R-16 questions of `antislop`'s gate.
 - **Build no element below a floor, even where `DESIGN.md` asks for it**; only what a floor rules out and the threshold it sets bind, never a value, style, font or direction it proposes.
 - **Run none of their scripts, searches or file writers.**
 - **Two floors disagree → hold the stricter.**

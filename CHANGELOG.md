@@ -2,6 +2,21 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.13.1] - 2026-12-09
+
+Four faults found in review of 2.11.0 to 2.13.0, before release.
+
+### Fixed
+
+- `build-flow` counts a failing test only when it fails on what it checks, so a missing table no longer passes as a failing run: the migration of the tables comes first, with RLS on and no policy. The role-test stop in `build-flow` and `db-ops` applies after the policy.
+- `ui-build` reads a floor again once it has left the session's context, as after a compaction.
+- `ui-build` reads the copy items of the installed floors for an edit to on-screen text alone, which read none before.
+- `logic-build` has the forbidden and the permitted write as two tests, so it agrees with `tdd`'s one assertion per test.
+
+To act on:
+
+- Nothing in an app repo.
+
 ## [kaizen 2.13.0] - 2026-12-09
 
 On the maintainer's word, `kaizen` ships to three hosts as a plugin, Claude Code, Codex and Antigravity, and every other agent reads the app repo's `AGENTS.md`.

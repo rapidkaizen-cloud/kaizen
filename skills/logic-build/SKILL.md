@@ -76,9 +76,9 @@ description: Rules for the logic layer of an app — which key goes where, where
 
 ## Rule test
 
-- **Every rule implemented leaves one test whose title quotes the rule's name**, and a bug fix leaves the test that fails without it.
+- **Every rule implemented leaves a test whose title quotes the rule's name**, and a bug fix leaves the test that fails without it.
 - **Where `AGENTS.md` keeps a `Rule | Enforced by` table, name a bug fix's test in the row of the mistake it fixed.**
-- **The test attacks the enforcement point**: a constraint, trigger or RPC → attempt the forbidden write, a forbidden status transition included, as the bound role and expect the refusal, then the permitted one. A computation → call it with the rule's value, the value just inside and the value just outside.
+- **The test attacks the enforcement point**: a constraint, trigger or RPC → attempt the forbidden write, a forbidden status transition included, as the bound role and expect the refusal, and the permitted one in a test of its own. A computation → call it with the rule's value, the value just inside and the value just outside.
 - **A rule that computes money, stock or pay also gets a property-based test that checks its invariant over generated input** — a total always equals the sum of its lines — with fast-check in TypeScript or its counterpart in the stack.
 - **Never mock the call under test, and never fix a failing rule test by editing the test.**
 - **`tdd` is installed → its `Anti-patterns` section, `tests.md` and `mocking.md` bind every test you write**; its seam confirmation with the user does not, and it is not required.

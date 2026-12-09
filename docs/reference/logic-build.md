@@ -16,7 +16,7 @@ The rules a session follows for the logic layer: which key goes where, where a b
 - **One rule in one place.** Access in RLS, uniqueness in a constraint, the allowed moves between statuses in a transitions table or a trigger, a computation or a workflow in one named place. A client check that repeats a server rule is named a mirror.
 - **A question for an unrecorded rule.** A business rule `docs/rules.md` does not hold is asked, never invented.
 - **Errors you can act on.** The screen gets a sentence; the log gets the detail.
-- **A test per rule**, titled with the rule's name, that attacks the point where the rule is enforced. For a status, it tries a forbidden transition and expects the refusal.
+- **A test per rule**, titled with the rule's name, that attacks the point where the rule is enforced. For a status, it tries a forbidden transition and expects the refusal; the permitted one is a test of its own.
 - **A property-based test for money, stock and pay**: generated input checks an invariant, such as a total always equal to the sum of its lines. The library is asked once and recorded in the Stack table.
 - **The repo's way, once.** A query, handler or error handling is written the way the repo already does it; a second way is reported, never added.
 - **A test per bug fix** that fails without the fix. Where `AGENTS.md` keeps a `Rule | Enforced by` table, the test is named in the row of the mistake it fixed.

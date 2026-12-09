@@ -39,7 +39,7 @@ Where `impeccable`, `frontend-design` or `ui-ux-pro-max` is installed, the sessi
 
 A floor is the part of a design skill a built page passes or fails: what it rules out, or a threshold it sets. Where one is installed, the session reads its floor too. None is required.
 
-A design skill's part and a floor are read only when a change adds or restyles something you see — a page, a component, layout, colour, type or motion — and once per session. Changing on-screen text, or the logic or data inside a component, reads none, which saves the tokens.
+A design skill's part and a floor are read only when a change adds or restyles something you see — a page, a component, layout, colour, type or motion — and not again while it is still in the session's context. Changing only on-screen text reads just the copy items: `unslop`'s copy list, and `antislop`'s questions on em dashes, generic call-to-action labels and buzzwords. Changing the logic or data inside a component reads none, which saves the tokens.
 
 | Skill | Its floor | For example |
 |---|---|---|

@@ -86,7 +86,7 @@ ROLLBACK;
 ```
 
 - **Test the role that must see zero rows too.**
-- **Report per role**: role · user id · rows visible · rows expected · match. A mismatch after the change → stop.
+- **Report per role**: role · user id · rows visible · rows expected · match. A mismatch after the policy change → stop.
 - **No user holds a role the test needs → seed one login directly by SQL, never in a migration**, with credentials from the session's own instructions and written into no file of the repo.
 - **Qualify every column name that two tables in a policy share.**
 - **Index every column a policy filters on, and call a per-user function once per query as `(select fn())`, not per row.**
