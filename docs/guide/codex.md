@@ -44,7 +44,7 @@ Codex skips a plugin's hook until you review it, so the working rules stay out o
 
 ## Optional design skills
 
-None is required: the same four as on Claude Code, read where installed.
+None is required: the same as on Claude Code but `antislop`, read where installed.
 
 | Skill | Install |
 |---|---|
@@ -54,6 +54,10 @@ None is required: the same four as on Claude Code, read where installed.
 | `unslop` | `$skill-installer install https://github.com/heydamir/unslop/tree/main/skills/unslop` inside Codex, or copy `skills/unslop` from its repo, with its `references/`, to `~/.agents/skills/unslop/` |
 
 For one project only, copy to `.agents/skills/<name>/` in that project instead.
+
+Install `antislop` on Claude Code only: here its core can load by itself, because only Claude Code can deny its skills (`permissions.deny`).
+
+Two [engineering skills](../start/install.md#optional-engineering-skills) are optional too: copy `skills/engineering/diagnosing-bugs` and `skills/engineering/tdd` from `mattpocock/skills` to `~/.agents/skills/`.
 
 > [!NOTE]
 > A floor is read by a path relative to the skill's `SKILL.md`. Copy the whole folder: a `SKILL.md` without its `reference/` or `references/` beside it leaves the floor unread.

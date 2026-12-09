@@ -1,6 +1,6 @@
 ---
 name: build-flow
-description: How to build an app one page at a time so every session ends on something that works — the unit of work, the queue line, proposing a page's content before code, the order inside a page, and the three stops. Use when the user asks to build or continue a feature, a page or a batch of pages, or reports a bug in one.
+description: Build one page at a time. Use when the user asks to build or continue a feature, page or batch of pages, or reports a bug in one.
 ---
 
 # build-flow — one page at a time
@@ -25,6 +25,7 @@ description: How to build an app one page at a time so every session ends on som
 
 - **Read what binds the page**: `docs/rules.md`, the roles and prohibitions of `docs/product.md`, `DESIGN.md`, and the pages that exist. A file that is absent binds nothing.
 - **A bug report that does not say where → read the `## Features` table of `docs/product.md` first**, and reproduce it by the row's `Drive`.
+- **`diagnosing-bugs` is installed and the cause is not plain from the report and one read of the code → follow its phases**, skipping its `GLOSSARY.md` and ADR reads where the repo has none; it is not required.
 - **Propose the page's content, then ask everything in one turn**:
   - `Bound` — what the documents or the request require. Stated, never asked.
   - `Optional` — what you would add. One multi-select of what to drop, with `keep all` first.
@@ -37,11 +38,11 @@ description: How to build an app one page at a time so every session ends on som
 A page that writes or reads new data:
 
 1. The business rule, written down before its code.
-2. The migration and its RLS policy.
-3. The test of that policy as each role.
-4. Types regenerated from the live schema.
-5. The query, in the data layer.
-6. The test of the rule.
+2. The migration of its tables, columns and function stubs, with RLS on and no policy, constraint or trigger yet.
+3. The test of its policy as each role, seen failing; then the policy, until it passes.
+4. The test of a rule the database enforces, seen failing; then its constraint, trigger or function body, until it passes.
+5. Types regenerated from the live schema.
+6. The test of a rule that code enforces, seen failing against a stub; then the query, in the data layer, until it passes.
 7. The page, wired to the query, with its loading, empty and failed states.
 8. A walk in the browser as the role the page is for, with a screenshot of each state: the action it exists for, ending on its feature's `Proof`, its empty state, one failure.
 9. The repo's typecheck, lint and tests, run on the files the unit touched, reading only what fails.
@@ -49,6 +50,8 @@ A page that writes or reads new data:
 
 A page with no new data starts at step 7.
 
+- **Count a failing run only when it fails on what the test checks** — a role's rows are wrong, a forbidden write goes through, a wrong value comes back — never on a missing table, column or function.
+- **Quote each test's failing run in the report**, because a test never seen failing may test nothing.
 - **No browser tool at hand → report the page `not walked`**, never as working.
 - **Script a walk only through the repo's one driver** — its end-to-end config, its own walk script, or the plugin's `scripts/verify_pages.js` two levels above this file — **never a new script per session**; a repo with none gets one script, committed, that the next walk reuses.
 - **Keep screenshots out of the commit.**
@@ -59,7 +62,7 @@ A page with no new data starts at step 7.
 Stop, leave the working tree dirty and report, only at:
 
 1. **A destructive database operation**: count the rows and show the number. The user approves a number, never an intent.
-2. **A role test that misses**: a role sees a row it must not, or misses one it must.
+2. **A role test that misses after its policy**: a role sees a row it must not, or misses one it must.
 3. **A business rule nobody recorded**: ask, never invent it.
 
 Anything else is yours to decide: take the default and name it in the closing report.

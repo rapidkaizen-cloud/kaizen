@@ -6,7 +6,7 @@ The rules a session builds UI by: where a component comes from, its states, and 
 |---|---|
 | Kind | Skill — no command |
 | Loads when | A session creates or edits a component, touches a styling value, or writes on-screen text |
-| Reads | `DESIGN.md`, the shared component folder, an installed design skill for the part at hand, the floor of each installed design skill, `modern-web-guidance` in a web app |
+| Reads | `DESIGN.md`, the shared component folder, for a visual change an installed design skill's part and the floor of each installed design skill, `modern-web-guidance` in a web app |
 | Source | `skills/ui-build/SKILL.md` |
 
 ## What you will see
@@ -33,24 +33,29 @@ The session says so once, then builds from the tokens and components the repo al
 
 ## Design skills
 
-Where `impeccable`, `frontend-design` or `ui-ux-pro-max` is installed, the session reads only the part for the component at hand. None is required.
+Where `impeccable`, `frontend-design` or `ui-ux-pro-max` is installed, the session reads only the part for the element it adds or restyles. None is required.
 
 ## Floors
 
 A floor is the part of a design skill a built page passes or fails: what it rules out, or a threshold it sets. Where one is installed, the session reads its floor too. None is required.
+
+A design skill's part and a floor are read only when a change adds or restyles something you see — a page, a component, layout, colour, type or motion — and not again while it is still in the session's context. Changing only on-screen text reads just the copy items: `unslop`'s copy list, and `antislop`'s questions on em dashes, generic call-to-action labels and buzzwords. Changing the logic or data inside a component reads none, which saves the tokens.
 
 | Skill | Its floor | For example |
 |---|---|---|
 | [`unslop`](https://github.com/heydamir/unslop) | Its signs list, without the `Template look` group | Purple gradients, glows, emoji icons, uppercase tracked labels, `transition-all` |
 | `impeccable` | The `Verify` and `Refuse` lists of its craft floor, and what its design hook reports after each edit | Text contrast, line length, letter-spacing floor, focus rings and other browser surfaces, gradient text, an eyebrow above a heading |
 | `ui-ux-pro-max` | The `CRITICAL` and `HIGH` checks of its priority table; on native or mobile UI also its pre-delivery checklist | Touch targets, labelled icon buttons, no horizontal scroll, zoom left on, safe areas |
+| [`antislop`](https://github.com/miqdadbadjuber/anti-slop) | The absolute questions of its delivery gate, four of its quality locks, and six items of its UI checklist | Em dashes in text, invented statistics and testimonials, controls that do nothing, generic call-to-action labels, more than three core colours and an accent |
 
 - **A floor outranks `DESIGN.md`.** Nothing the session builds falls below one, even where `DESIGN.md` asks for it, because a look picked from too little research often does. A floor's suggested values, styles, fonts and directions never outrank `DESIGN.md`; only what it rules out does. `frontend-design` sets no floor.
 - **Where two floors disagree, the stricter holds.**
+- **Of `antislop`, only those lists are read, and none of its skills is run.** Its mode question, design read, pass/fail report and written reason per decision are not part of kaizen. Its hard gate calls itself absolute, so none of those items can be kept, the ban on em dashes in on-screen text included.
+- **With `antislop` installed, invented data says it is a placeholder** on the page: a made-up number, name, row or quote.
 - **A `DESIGN.md` line below a floor is corrected** in the same commit as the fix, and named at the close as a line you can cancel.
 - **You can keep an item.** Say so after the session names it; it becomes a line under `## Do's and Don'ts` in `DESIGN.md` that marks it as waived, and no later session fixes it. An item its own skill calls a ban, such as impeccable's eyebrow, cannot be kept.
 - **An item in code outside the change is reported** as a finding that names its skill, never fixed inside other work.
-- **The close counts what each floor caught**, in one line: `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`.
+- **The close of a visual change counts what each floor caught**, in one line: `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · antislop 0 · waived 1 (gradient hero on login)`.
 - **No script, search or file writer of these skills runs.**
 
 ## Web guidance

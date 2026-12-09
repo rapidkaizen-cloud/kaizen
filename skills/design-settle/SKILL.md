@@ -1,6 +1,6 @@
 ---
 name: design-settle
-description: Settles an app's visual direction in one session — a reading, one round of questions, two direction frames drawn as real pages for the user to pick on screen, then `DESIGN.md` and one proving page. Use only when the user asks to design, redesign or restyle an app, or to settle its design system.
+description: Settle an app's look: two drawn direction frames to pick, then `DESIGN.md` and one proving page. Use only when the user asks to design, redesign or restyle an app, or settle its design system.
 ---
 
 # design-settle — direction, DESIGN.md, one proving page
@@ -27,10 +27,14 @@ A floor is what a design skill rules out, or the threshold it sets, that a drawn
 | `unslop` | `references/signs.md`, its `Template look` group excepted |
 | `impeccable` | the `Verify` and `Refuse` sections of `reference/craft-floor.md`, and what its design hook reports after an edit where it runs, never its deferred end-of-session pass |
 | `ui-ux-pro-max` | the `CRITICAL` and `HIGH` rows of the priority table in its `SKILL.md`; on native or mobile UI also the `Pre-Delivery Checklist` of `references/pro-rules.md`, its items that run a search or read another file excepted |
+| `antislop` | under `## Delivery Gate (Mandatory)`: `Block 1: Hard Gate (absolute)`, its R-35 and R-37 questions excepted, each of the rest a ban; the R-11, R-15, R-16 and R-29 questions of `Block 4: Craftsmanship & Quality Locks`. In `../antislop-ui/SKILL.md`, the `UI Skill Checklist` items on decorative emoji, a pill above the H1, a coloured dot, invented numbers and rows, filler in fields and cells, and what empty, loading and error states say |
 
 - **Bind only what a floor rules out and the threshold it sets**, never a value, style, font or direction it proposes, and run none of their scripts, searches or file writers.
 - **Two floors disagree → hold the stricter.**
+- **Read `antislop` only by the paths and headings its row names, in the host's plugin or skills folder, and never invoke its skills**, because its core stops the turn on a mode question and loads about 55 KB; its Design Read, PASS/FAIL report, audit files and written reason per decision are not taken.
+- **`antislop` installed → mark every invented number, name, row or quote as a placeholder where the viewer sees it**, even where another floor asks it to look plausible.
 - **Never waive an item its skill marks as a ban.**
+- **A floor item on behaviour — a link's target, a control's action, the states, keyboard use — binds the proving page, never a static frame.**
 
 ## Step 0 — read, print, read back
 
@@ -75,14 +79,14 @@ Ask in one round, two at most, and skip what the documents already answer:
 Draw the proving page twice, as `src/design-canvas/frame-a.html` and `frame-b.html`: each one file, self-contained, opened in a browser by its path.
 
 - **Make the two differ in structure** — layout, navigation, density — never only in colour or font.
-- **Fill them with the app's real content**: its labels, its roles, rows that could exist. No placeholder text.
+- **Fill them with the app's real content**: its labels, its roles, rows that could exist. No lorem ipsum.
 - **Draw what the platform's own apps look like**: a desktop tool is a tool window, a mobile app a phone screen. Never a web dashboard unless the work is monitoring.
 - **Make each frame hold at both widths of Step 1.**
 - **Name every CSS variable as the token it will become.**
 - **A design skill is installed (`impeccable`, `frontend-design`, `ui-ux-pro-max`) → read only its part for what you are drawing.** None is required, and none may write a file.
 - **Draw nothing below a floor but an item `DESIGN.md` records as waived.**
 
-Give both paths with one line of rationale each, then one line of the items each installed floor caught and the waived items the frames hold, as `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`, and stop: `A`, `B`, a mix, or neither.
+Give both paths with one line of rationale each, then one line of the items each installed floor caught and the waived items the frames hold, as `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · antislop 0 · waived 1 (gradient hero on login)`, and stop: `A`, `B`, a mix, or neither.
 
 - **A mix or a correction → apply it to the picked file and show it again**, until the user ratifies it.
 - **A pick, mix or correction that asks for an item below a floor → name it and its fix before drawing**, and draw it only on the user's explicit word.

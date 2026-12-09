@@ -35,7 +35,7 @@ You approve the number, not the intent. The operation then runs inside a block t
 
 ## RLS
 
-A policy that exists is not a policy that works, and the default connection is the owner, which bypasses every policy. So each RLS change is tested as each role with a real user id of that role, inside a transaction that is rolled back — the role that must see nothing included. The report is one line per role: rows visible against rows expected. A mismatch stops the session.
+A policy that exists is not a policy that works, and the default connection is the owner, which bypasses every policy. So each RLS change is tested as each role with a real user id of that role, inside a transaction that is rolled back — the role that must see nothing included. The report is one line per role: rows visible against rows expected. A mismatch after the policy change stops the session.
 
 ## Indexes and keys
 

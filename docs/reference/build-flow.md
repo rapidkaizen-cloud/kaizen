@@ -16,10 +16,12 @@ How a session builds an app one page at a time, so each one ends on something th
 - **One unit per session**: one page, or one batch of pages of the same kind. More work than that is queued.
 - **A proposal before code.** What the documents or your request require is stated as `Bound`. What the session would add is `Optional`: one multi-select of what to drop, with `keep all` first.
 - **A walk in the browser** as the role the page is for: the action it exists for, ending on the `Proof` its feature's row names, its empty state, one failure — a screenshot at each state.
+- **A test seen failing first.** For new data, the tables are created first with RLS on and no policy, then each role test and rule test is run before the code it tests. A run that fails only because a table, column or function is missing does not count, and the report quotes the failing run.
 - **Typecheck, lint and tests on the files the unit touched**, reading only what fails.
 - **New code in a module of its own** where a file is over the repo's size limit. The limit is asked once and recorded in the Stack table; the rest of the file is left as it is.
 - **A report per page**: built · walked in the browser as which role, with the path of each screenshot, or `not walked` · what is left.
 - **A vague bug report read against the features table first**: the session finds the feature there and reproduces the bug by its `Drive`.
+- **A bug whose cause is not plain is diagnosed in phases** where `diagnosing-bugs` is installed: a command that fails on the bug, a minimal reproduction, ranked causes, the fix and its test. Its glossary and decision records are read only where your repo has them. It is not required: see [Install](../start/install.md#optional-engineering-skills).
 
 ## One driver per repo
 
@@ -46,7 +48,7 @@ A fix that replaces a pattern used elsewhere fixes the case at hand only, and qu
 A session leaves the working tree dirty and reports, at three points only:
 
 1. **A destructive database operation.** It shows the row count, and you approve the number.
-2. **A role test that misses**: a role sees a row it must not, or misses one it must.
+2. **A role test that misses after its policy**: a role sees a row it must not, or misses one it must.
 3. **A business rule nobody recorded.** It asks; it never invents one.
 
 Everything else it decides, and names each default in the closing report.

@@ -1,6 +1,6 @@
 ---
 name: docs-format
-description: Rules for an app repo's documents — which files exist, what belongs in each, and what must never be written because the code or the database already says it. Use before creating or editing `README.md`, `DESIGN.md` or any file under `docs/`, and when a commit makes one of them false.
+description: Documents of an app repo. Use before creating or editing `README.md`, `DESIGN.md` or any file under `docs/`, and when a commit makes one false.
 ---
 
 # docs-format — the documents of an app repo

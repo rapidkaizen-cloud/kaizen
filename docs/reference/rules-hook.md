@@ -1,6 +1,6 @@
 # Rules hook
 
-Prints the eleven working rules into every Claude Code session and subagent, every Codex session, and every conversation of the Antigravity CLI, in every repo on a machine that has the plugin — and, where you set an output folder, the rule for it.
+Prints the eleven working rules into every Claude Code session and every subagent that can change something, every Codex session, and every conversation of the Antigravity CLI, in every repo on a machine that has the plugin — and, where you set an output folder, the rule for it.
 
 | | |
 |---|---|
@@ -17,6 +17,7 @@ Prints the eleven working rules into every Claude Code session and subagent, eve
 | Any project, whatever its `AGENTS.md` or `CLAUDE.md` holds | Prints the rules |
 | `.kaizen-rules-off` in the project folder or a folder above it | Nothing, the output folder included |
 | A subagent starting | The same as for its session |
+| A built-in `Explore`, `Plan`, `web-fetch`, `claude-code-guide` or `statusline-setup` subagent starting | Nothing: its job is narrow, so the rules would only cost tokens |
 | A Codex session | Prints the rules once you have trusted the hook in `/hooks`; nothing before that |
 | An Antigravity conversation | Prints once, before its first model call, as a step that stays in the conversation; never again in that conversation |
 | `KAIZEN_OUTPUT_DIR` set | Adds the output folder of this session to what it prints |

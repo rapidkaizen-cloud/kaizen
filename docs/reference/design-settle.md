@@ -47,12 +47,16 @@ A floor is the part of a design skill a drawn page passes or fails: what it rule
 | [`unslop`](https://github.com/heydamir/unslop) | Its signs list, without the `Template look` group |
 | `impeccable` | The `Verify` and `Refuse` lists of its craft floor, and what its design hook reports after each edit |
 | `ui-ux-pro-max` | The `CRITICAL` and `HIGH` checks of its priority table; on native or mobile UI also its pre-delivery checklist |
+| [`antislop`](https://github.com/miqdadbadjuber/anti-slop) | The absolute questions of its delivery gate, four of its quality locks, and six items of its UI checklist |
 
 - **No frame falls below a floor you have not waived by name**, even where your answers or an existing `DESIGN.md` ask for it, because a look picked from too little research often does. A floor's suggested values, styles, fonts and directions never set your direction; only what it rules out does. `frontend-design` sets no floor.
 - **Where two floors disagree, the stricter holds.**
+- **Of `antislop`, only those lists are read, and none of its skills is run.** Its mode question, design read, pass/fail report and written reason per decision are not part of kaizen. Its hard gate calls itself absolute, so none of those items can be kept, the ban on em dashes in on-screen text included.
+- **With `antislop` installed, invented data says it is a placeholder** on the page: a made-up number, name, row or quote.
+- **A floor item about behaviour is checked on the proving page**, not on the two frames, which are static.
 - **A line of an existing `DESIGN.md` below a floor is named with its fix** at the round of questions.
 - **You can keep an item.** Say so after the session names it; `DESIGN.md` records it under `## Do's and Don'ts` as waived, and no later session fixes it. An item its own skill calls a ban, such as impeccable's eyebrow, cannot be kept.
-- **The frames come with one line** counting what each floor caught: `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`.
+- **The frames come with one line** counting what each floor caught: `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · antislop 0 · waived 1 (gradient hero on login)`.
 
 ## The check
 
@@ -81,7 +85,7 @@ The script runs your installed Chrome headless on a temporary profile, and takes
 
 - **The other pages.** Their layout is untouched; they are listed in `docs/queue.md` — in the report where the repo keeps no `docs/` — and restyled one per session.
 - **An audit of the app as it is.**
-- **A design skill.** `impeccable`, `frontend-design` and `ui-ux-pro-max` are read where installed; none is required, and none may write a file. Of `unslop`, only its signs list is read.
+- **A design skill.** `impeccable`, `frontend-design` and `ui-ux-pro-max` are read where installed; none is required, and none may write a file. Of `unslop`, only its signs list is read; of `antislop`, only its floor.
 
 > [!WARNING]
 > In an app that already has pages, the tokens reach every page the moment the styling files are written. The session says so at the frames.
