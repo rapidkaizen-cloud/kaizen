@@ -66,6 +66,9 @@ One run of `verify_pages.js` on the proving page, at the desktop breakpoint and 
 | `contrast` | A text or non-text pair under its contrast floor |
 | `motion` | An animation or a transition that still runs with reduced motion on |
 | `overflow` | Horizontal overflow |
+| `spacing` | An element whose margin, padding or gap is off the spacing tokens of `DESIGN.md` |
+
+`spacing` reads the `spacing` tokens in the frontmatter of the `DESIGN.md` in the folder it runs from, and lists up to three offending elements under the summary line. Without that file or those tokens it reports `not verified`.
 
 The script runs your installed Chrome headless on a temporary profile, and takes Playwright from the app repo's own `node_modules`. Where the repo has none, every check is reported `not verified` and nothing is installed. A desktop build is checked through its own `.exe`.
 

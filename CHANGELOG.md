@@ -2,6 +2,19 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.14.0] - 2026-12-09
+
+`verify_pages.js` checks spacing, so the `unslop` floor "Arbitrary values, like `mt-[13px]` → steps on the scale" has an enforcer.
+
+### Added
+
+- `spacing` check in `scripts/verify_pages.js`: counts the elements whose margin, padding or row/column gap is off the `spacing` tokens in the frontmatter of the `DESIGN.md` in the folder it runs from, and prints up to three offenders per failing row as `spacing <page> <width>: <selector> <property> <value>`. A value is on the scale when it is 0 or within 0.5px of a token; `px`, `rem` and bare numbers count, other values are skipped. A `spacing` failure exits 1 like every other check.
+
+To act on:
+
+- Nothing in an app repo.
+- A `DESIGN.md` with no `spacing` tokens, or no `DESIGN.md`, shows `n/v spacing` on every row.
+
 ## [kaizen 2.10.1] - 2026-11-30
 
 `claude plugin validate` passes with no warning.
