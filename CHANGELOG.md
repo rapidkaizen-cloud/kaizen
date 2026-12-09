@@ -2,6 +2,18 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.14.1] - 2026-12-09
+
+The `spacing` check no longer fails a page for `margin-left:auto` in a flex row.
+
+### Fixed
+
+- `spacing` in `scripts/verify_pages.js` measures all four margins of every element and skips a margin whose computed-style-map value is `auto`, because the computed style of an `auto` margin is a pixel value that differs from the other side. Where the browser has no `computedStyleMap`, it measures left and right only when they differ.
+
+To act on:
+
+- Nothing in an app repo.
+
 ## [kaizen 2.14.0] - 2026-12-09
 
 `verify_pages.js` checks spacing, so the `unslop` floor "Arbitrary values, like `mt-[13px]` → steps on the scale" has an enforcer.

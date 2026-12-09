@@ -89,10 +89,12 @@ function probeSpacing(tokens, toPxFn, onScaleFn) {
   for (const el of document.body.querySelectorAll('*')) {
     if (['SCRIPT', 'STYLE', 'TEMPLATE'].includes(el.tagName) || (el.parentElement && el.parentElement.closest('svg')) || !el.getClientRects().length) continue;
     const cs = getComputedStyle(el);
+    const typed = !!el.computedStyleMap;
     const props = ['padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'margin-top', 'margin-bottom'];
-    if (cs.marginLeft !== cs.marginRight) props.push('margin-left', 'margin-right');
+    if (typed || cs.marginLeft !== cs.marginRight) props.push('margin-left', 'margin-right');
     if (/flex|grid/.test(cs.display)) props.push('row-gap', 'column-gap');
     const bad = props.find(p => {
+      if (typed && p.startsWith('margin') && String(el.computedStyleMap().get(p)) === 'auto') return false;
       const v = cs.getPropertyValue(p);
       return /px$/.test(v) && !onScaleFn(parseFloat(v), scale);
     });
