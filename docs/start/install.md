@@ -33,6 +33,19 @@ None is required, and a session never asks for one. Where one is installed, `des
 | `frontend-design` | `/plugin` |
 | `ui-ux-pro-max` | `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`, then `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill` |
 | `unslop` | `/plugin marketplace add heydamir/unslop`, then `/plugin install unslop@heydamir`. Only its list of slop signs is read |
+| `antislop` | `/plugin marketplace add miqdadbadjuber/anti-slop`, then `/plugin install antislop@anti-slop`. Then deny its skills, below |
+
+Deny the seven `antislop` skills, so that only kaizen reads its gate and no session runs its process. Add to `permissions.deny` in `~/.claude/settings.json`:
+
+```json
+"Skill(antislop:antislop)",
+"Skill(antislop:antislop-code)",
+"Skill(antislop:antislop-copywriting)",
+"Skill(antislop:antislop-human)",
+"Skill(antislop:antislop-layoutmobile)",
+"Skill(antislop:antislop-pixel)",
+"Skill(antislop:antislop-ui)"
+```
 
 ## Optional engineering skills
 

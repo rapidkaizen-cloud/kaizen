@@ -46,13 +46,16 @@ A design skill's part and a floor are read only when a change adds or restyles s
 | [`unslop`](https://github.com/heydamir/unslop) | Its signs list, without the `Template look` group | Purple gradients, glows, emoji icons, uppercase tracked labels, `transition-all` |
 | `impeccable` | The `Verify` and `Refuse` lists of its craft floor, and what its design hook reports after each edit | Text contrast, line length, letter-spacing floor, focus rings and other browser surfaces, gradient text, an eyebrow above a heading |
 | `ui-ux-pro-max` | The `CRITICAL` and `HIGH` checks of its priority table; on native or mobile UI also its pre-delivery checklist | Touch targets, labelled icon buttons, no horizontal scroll, zoom left on, safe areas |
+| [`antislop`](https://github.com/miqdadbadjuber/anti-slop) | The absolute questions of its delivery gate, four of its quality locks, and six items of its UI checklist | Em dashes in text, invented statistics and testimonials, controls that do nothing, generic call-to-action labels, more than three core colours and an accent |
 
 - **A floor outranks `DESIGN.md`.** Nothing the session builds falls below one, even where `DESIGN.md` asks for it, because a look picked from too little research often does. A floor's suggested values, styles, fonts and directions never outrank `DESIGN.md`; only what it rules out does. `frontend-design` sets no floor.
 - **Where two floors disagree, the stricter holds.**
+- **Of `antislop`, only those lists are read, and none of its skills is run.** Its mode question, design read, pass/fail report and written reason per decision are not part of kaizen. Its hard gate calls itself absolute, so none of those items can be kept, the ban on em dashes in on-screen text included.
+- **With `antislop` installed, invented data says it is a placeholder** on the page: a made-up number, name, row or quote.
 - **A `DESIGN.md` line below a floor is corrected** in the same commit as the fix, and named at the close as a line you can cancel.
 - **You can keep an item.** Say so after the session names it; it becomes a line under `## Do's and Don'ts` in `DESIGN.md` that marks it as waived, and no later session fixes it. An item its own skill calls a ban, such as impeccable's eyebrow, cannot be kept.
 - **An item in code outside the change is reported** as a finding that names its skill, never fixed inside other work.
-- **The close of a visual change counts what each floor caught**, in one line: `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`.
+- **The close of a visual change counts what each floor caught**, in one line: `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · antislop 0 · waived 1 (gradient hero on login)`.
 - **No script, search or file writer of these skills runs.**
 
 ## Web guidance

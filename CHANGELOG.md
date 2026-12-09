@@ -2,6 +2,26 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.12.0] - 2026-12-09
+
+On the maintainer's word, kaizen follows an outside skill where it is the more mature one.
+
+### Added
+
+- `ui-build` and `design-settle` hold a floor from the optional `antislop` plugin: its hard gate, four of its quality locks and six items of its UI checklist, read by path. Its skills are never invoked.
+- With `antislop` installed, every invented number, name, row or quote is marked as a placeholder on the page.
+
+### Changed
+
+- Where `tdd` is installed, `logic-build` also holds each test to its `tests.md` and `mocking.md`, and says that a constraint, trigger or RPC is its rule's interface.
+- `build-flow` writes each test and sees it fail before the code it tests, and the report quotes the failing run.
+- A role test that misses stops a session only after its migration, in `build-flow` and `db-ops`.
+- `design-settle` frames ban lorem ipsum, where they banned every placeholder.
+
+To act on:
+
+- Nothing in an app repo. With `antislop` installed, deny its seven skills as [Install](docs/start/install.md#optional-design-skills) shows.
+
 ## [kaizen 2.11.0] - 2026-12-09
 
 On the maintainer's word, a session pays for less text it does not use, and two engineering skills are read where installed.

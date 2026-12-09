@@ -23,15 +23,18 @@ A floor is what a design skill rules out, or the threshold it sets, that a built
 | `unslop` | `references/signs.md`, its `Template look` group excepted |
 | `impeccable` | the `Verify` and `Refuse` sections of `reference/craft-floor.md`, and what its design hook reports after an edit where it runs, never its deferred end-of-session pass |
 | `ui-ux-pro-max` | the `CRITICAL` and `HIGH` rows of the priority table in its `SKILL.md`; on native or mobile UI also the `Pre-Delivery Checklist` of `references/pro-rules.md`, its items that run a search or read another file excepted |
+| `antislop` | under `## Delivery Gate (Mandatory)`: `Block 1: Hard Gate (absolute)`, its R-35 and R-37 questions excepted, each of the rest a ban; the R-11, R-15, R-16 and R-29 questions of `Block 4: Craftsmanship & Quality Locks`. In `../antislop-ui/SKILL.md`, the `UI Skill Checklist` items on decorative emoji, a pill above the H1, a coloured dot, invented numbers and rows, filler in fields and cells, and what empty, loading and error states say |
 
 - **Read a floor, or a design skill's part, only when the change adds or restyles a visible element** — a page, a component, layout, colour, type or motion; an edit to on-screen text, or to logic or data inside an existing component, reads none, and one already read this session is not read again.
 - **Build no element below a floor, even where `DESIGN.md` asks for it**; only what a floor rules out and the threshold it sets bind, never a value, style, font or direction it proposes.
 - **Run none of their scripts, searches or file writers.**
 - **Two floors disagree → hold the stricter.**
+- **Read `antislop` only by the paths and headings its row names, in the host's plugin or skills folder, and never invoke its skills**, because its core stops the turn on a mode question and loads about 55 KB; its Design Read, PASS/FAIL report, audit files and written reason per decision are not taken.
+- **`antislop` installed → mark every invented number, name, row or quote as a placeholder where the viewer sees it**, even where another floor asks it to look plausible.
 - **A `DESIGN.md` line below a floor → build the fix, correct that line in the same commit, and name it at the close as a line the user can cancel.**
 - **Keep an item below a floor only on the user's explicit word given after you named it, and record it under `## Do's and Don'ts` in `DESIGN.md` as one line that names it as waived**; an item its skill marks as a ban is never waived, and a waived item falls outside every rule of this section.
 - **An item below a floor in code outside the change → a finding at the close that names its skill**, never fixed inside other work.
-- **Close a change that adds or restyles a visible element with one line: the items each installed floor caught, then the waived items the change holds**, as `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`.
+- **Close a change that adds or restyles a visible element with one line: the items each installed floor caught, then the waived items the change holds**, as `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · antislop 0 · waived 1 (gradient hero on login)`.
 
 ## Where a component comes from
 

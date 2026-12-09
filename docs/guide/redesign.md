@@ -6,7 +6,7 @@ One `design-settle` session settles the direction and proves it on one page; eve
 
 - **A dev server the session can reach**, or let it start its own on a free port. It never stops a process it did not start.
 - **On a Pro plan**, read [Run on a Pro plan](pro-plan.md) first.
-- **Design skills are optional.** Where `impeccable`, `frontend-design` or `ui-ux-pro-max` is installed, the session reads the part it needs. The floor of each installed skill, `unslop` included, outranks `DESIGN.md`: no frame falls below one unless you keep the item by name. None is required. See [Install](../start/install.md).
+- **Design skills are optional.** Where `impeccable`, `frontend-design` or `ui-ux-pro-max` is installed, the session reads the part it needs. The floor of each installed skill, `unslop` and `antislop` included, outranks `DESIGN.md`: no frame falls below one unless you keep the item by name. None is required. See [Install](../start/install.md).
 
 ## Steps
 

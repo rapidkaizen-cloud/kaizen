@@ -32,7 +32,7 @@ The copy lands in `~/.gemini/config/plugins/kaizen`.
 
 ## Optional design skills
 
-None is required: the same four as on Claude Code, read where installed.
+None is required: the same five as on Claude Code, read where installed.
 
 | Skill | Install |
 |---|---|
@@ -40,6 +40,7 @@ None is required: the same four as on Claude Code, read where installed.
 | `frontend-design` | Copy its folder to `~/.gemini/config/skills/frontend-design/` |
 | `ui-ux-pro-max` | Copy the folder that holds its `SKILL.md`, with its `references/`, to `~/.gemini/config/skills/ui-ux-pro-max/` |
 | `unslop` | Copy the folder that holds its `SKILL.md`, with its `references/`, to `~/.gemini/config/skills/unslop/` |
+| `antislop` | Copy `skills/antislop` and `skills/antislop-ui` from `miqdadbadjuber/anti-slop` to `~/.gemini/config/skills/`, side by side. A copied skill can be run by a session, which the [deny list](../start/install.md#optional-design-skills) prevents on Claude Code only |
 
 Two [engineering skills](../start/install.md#optional-engineering-skills) are optional too: copy `skills/engineering/diagnosing-bugs` and `skills/engineering/tdd` from `mattpocock/skills` to `~/.gemini/config/skills/`.
 
