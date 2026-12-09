@@ -25,6 +25,7 @@ description: How to build an app one page at a time so every session ends on som
 
 - **Read what binds the page**: `docs/rules.md`, the roles and prohibitions of `docs/product.md`, `DESIGN.md`, and the pages that exist. A file that is absent binds nothing.
 - **A bug report that does not say where → read the `## Features` table of `docs/product.md` first**, and reproduce it by the row's `Drive`.
+- **`diagnosing-bugs` is installed and the cause is not plain from the report and one read of the code → follow its phases**, skipping its `GLOSSARY.md` and ADR reads where the repo has none; it is not required.
 - **Propose the page's content, then ask everything in one turn**:
   - `Bound` — what the documents or the request require. Stated, never asked.
   - `Optional` — what you would add. One multi-select of what to drop, with `keep all` first.

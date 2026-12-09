@@ -20,6 +20,7 @@ The rules a session follows for the logic layer: which key goes where, where a b
 - **A property-based test for money, stock and pay**: generated input checks an invariant, such as a total always equal to the sum of its lines. The library is asked once and recorded in the Stack table.
 - **The repo's way, once.** A query, handler or error handling is written the way the repo already does it; a second way is reported, never added.
 - **A test per bug fix** that fails without the fix. Where `AGENTS.md` keeps a `Rule | Enforced by` table, the test is named in the row of the mistake it fixed.
+- **No test of a known bad kind** where `tdd` is installed: its `Anti-patterns` list binds every test, such as one that computes the expected value the way the code does. The session does not stop to confirm with you where the test goes. It is not required: see [Install](../start/install.md#optional-engineering-skills).
 
 ## Checks from corrections
 

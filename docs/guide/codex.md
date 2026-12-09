@@ -55,6 +55,8 @@ None is required: the same four as on Claude Code, read where installed.
 
 For one project only, copy to `.agents/skills/<name>/` in that project instead.
 
+Two [engineering skills](../start/install.md#optional-engineering-skills) are optional too: copy `skills/engineering/diagnosing-bugs` and `skills/engineering/tdd` from `mattpocock/skills` to `~/.agents/skills/`.
+
 > [!NOTE]
 > A floor is read by a path relative to the skill's `SKILL.md`. Copy the whole folder: a `SKILL.md` without its `reference/` or `references/` beside it leaves the floor unread.
 

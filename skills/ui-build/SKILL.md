@@ -10,7 +10,7 @@ description: Rules for building or changing any UI — where a component comes f
 - **Read `DESIGN.md` before any component.** It wins over every other source of taste, and only a floor of an installed design skill outranks it.
 - **No `DESIGN.md` → say so once, then build from the tokens and components the repo already has**, and write no new styling value. A repo with no UI yet takes its values from the user.
 - **A line of it marked `[needs verification]` → take the value from an existing component**, and name it at the close.
-- **A design skill is installed (`impeccable`, `frontend-design`, `ui-ux-pro-max`) → read only its part for the component at hand.** None is required.
+- **A design skill is installed (`impeccable`, `frontend-design`, `ui-ux-pro-max`) and the change adds or restyles a visible element → read only its part for that element.** None is required.
 - **`modern-web-guidance` is installed and the app is a web app → follow its guide for how a new component, or client-side CSS or JS, uses a browser feature**; it never replaces a component the repo or its library has, and never overrules `DESIGN.md`. It is not required.
 - **Read the shared component folder itself**, never a search for it.
 
@@ -24,13 +24,14 @@ A floor is what a design skill rules out, or the threshold it sets, that a built
 | `impeccable` | the `Verify` and `Refuse` sections of `reference/craft-floor.md`, and what its design hook reports after an edit where it runs, never its deferred end-of-session pass |
 | `ui-ux-pro-max` | the `CRITICAL` and `HIGH` rows of the priority table in its `SKILL.md`; on native or mobile UI also the `Pre-Delivery Checklist` of `references/pro-rules.md`, its items that run a search or read another file excepted |
 
+- **Read a floor, or a design skill's part, only when the change adds or restyles a visible element** — a page, a component, layout, colour, type or motion; an edit to on-screen text, or to logic or data inside an existing component, reads none, and one already read this session is not read again.
 - **Build no element below a floor, even where `DESIGN.md` asks for it**; only what a floor rules out and the threshold it sets bind, never a value, style, font or direction it proposes.
 - **Run none of their scripts, searches or file writers.**
 - **Two floors disagree → hold the stricter.**
 - **A `DESIGN.md` line below a floor → build the fix, correct that line in the same commit, and name it at the close as a line the user can cancel.**
 - **Keep an item below a floor only on the user's explicit word given after you named it, and record it under `## Do's and Don'ts` in `DESIGN.md` as one line that names it as waived**; an item its skill marks as a ban is never waived, and a waived item falls outside every rule of this section.
 - **An item below a floor in code outside the change → a finding at the close that names its skill**, never fixed inside other work.
-- **Close with one line: the items each installed floor caught, then the waived items the change holds**, as `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`.
+- **Close a change that adds or restyles a visible element with one line: the items each installed floor caught, then the waived items the change holds**, as `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`.
 
 ## Where a component comes from
 

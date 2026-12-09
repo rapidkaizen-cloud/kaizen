@@ -2,6 +2,24 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.11.0] - 2026-12-09
+
+On the maintainer's word, a session pays for less text it does not use, and two engineering skills are read where installed.
+
+### Added
+
+- `build-flow` follows the phases of `diagnosing-bugs` where it is installed and a bug's cause is not plain from the report and one read of the code.
+- `logic-build` holds every test to the `Anti-patterns` section of `tdd` where it is installed, without its seam confirmation. Both skills come with the optional `mattpocock-skills` plugin.
+
+### Changed
+
+- `ui-build` reads a floor, or a design skill's part, only when a change adds or restyles a visible element, and once per session. An edit to on-screen text, logic or data reads none and prints no `Floor:` line.
+- On Claude Code the working rules are no longer printed into the built-in `Explore`, `Plan`, `web-fetch`, `claude-code-guide` and `statusline-setup` subagents.
+
+To act on:
+
+- Nothing in an app repo.
+
 ## [kaizen 2.10.1] - 2026-11-30
 
 `claude plugin validate` passes with no warning.

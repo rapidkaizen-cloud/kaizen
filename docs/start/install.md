@@ -34,6 +34,14 @@ None is required, and a session never asks for one. Where one is installed, `des
 | `ui-ux-pro-max` | `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`, then `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill` |
 | `unslop` | `/plugin marketplace add heydamir/unslop`, then `/plugin install unslop@heydamir`. Only its list of slop signs is read |
 
+## Optional engineering skills
+
+Not required, and a session never asks for them. They come in one plugin from the marketplace Claude Code already has. Where it is installed, `build-flow` follows `diagnosing-bugs` for a bug whose cause is not plain, and `logic-build` holds each test to the anti-patterns of `tdd`.
+
+| Skill | Install |
+|---|---|
+| `mattpocock-skills` | `/plugin install mattpocock-skills@claude-plugins-official` |
+
 ## Recommended for a web app
 
 Not required. `modern-web-guidance` holds guides to web platform features, kept by the Chrome, Edge, Firefox and MDN teams; it loads by itself for HTML, CSS and client-side JS work and runs through `npx`. Where it is installed, `ui-build` follows it for how new UI uses a browser feature, while your repo's components and `DESIGN.md` still win.

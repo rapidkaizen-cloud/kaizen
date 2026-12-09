@@ -6,7 +6,7 @@ The rules a session builds UI by: where a component comes from, its states, and 
 |---|---|
 | Kind | Skill — no command |
 | Loads when | A session creates or edits a component, touches a styling value, or writes on-screen text |
-| Reads | `DESIGN.md`, the shared component folder, an installed design skill for the part at hand, the floor of each installed design skill, `modern-web-guidance` in a web app |
+| Reads | `DESIGN.md`, the shared component folder, for a visual change an installed design skill's part and the floor of each installed design skill, `modern-web-guidance` in a web app |
 | Source | `skills/ui-build/SKILL.md` |
 
 ## What you will see
@@ -33,11 +33,13 @@ The session says so once, then builds from the tokens and components the repo al
 
 ## Design skills
 
-Where `impeccable`, `frontend-design` or `ui-ux-pro-max` is installed, the session reads only the part for the component at hand. None is required.
+Where `impeccable`, `frontend-design` or `ui-ux-pro-max` is installed, the session reads only the part for the element it adds or restyles. None is required.
 
 ## Floors
 
 A floor is the part of a design skill a built page passes or fails: what it rules out, or a threshold it sets. Where one is installed, the session reads its floor too. None is required.
+
+A design skill's part and a floor are read only when a change adds or restyles something you see — a page, a component, layout, colour, type or motion — and once per session. Changing on-screen text, or the logic or data inside a component, reads none, which saves the tokens.
 
 | Skill | Its floor | For example |
 |---|---|---|
@@ -50,7 +52,7 @@ A floor is the part of a design skill a built page passes or fails: what it rule
 - **A `DESIGN.md` line below a floor is corrected** in the same commit as the fix, and named at the close as a line you can cancel.
 - **You can keep an item.** Say so after the session names it; it becomes a line under `## Do's and Don'ts` in `DESIGN.md` that marks it as waived, and no later session fixes it. An item its own skill calls a ban, such as impeccable's eyebrow, cannot be kept.
 - **An item in code outside the change is reported** as a finding that names its skill, never fixed inside other work.
-- **The close counts what each floor caught**, in one line: `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`.
+- **The close of a visual change counts what each floor caught**, in one line: `Floor: unslop 0 · impeccable 2 · ui-ux-pro-max 0 · waived 1 (gradient hero on login)`.
 - **No script, search or file writer of these skills runs.**
 
 ## Web guidance

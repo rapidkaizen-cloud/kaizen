@@ -41,6 +41,8 @@ None is required: the same four as on Claude Code, read where installed.
 | `ui-ux-pro-max` | Copy the folder that holds its `SKILL.md`, with its `references/`, to `~/.gemini/config/skills/ui-ux-pro-max/` |
 | `unslop` | Copy the folder that holds its `SKILL.md`, with its `references/`, to `~/.gemini/config/skills/unslop/` |
 
+Two [engineering skills](../start/install.md#optional-engineering-skills) are optional too: copy `skills/engineering/diagnosing-bugs` and `skills/engineering/tdd` from `mattpocock/skills` to `~/.gemini/config/skills/`.
+
 > [!NOTE]
 > A skill is found only as a folder of its own under `~/.gemini/config/skills/`. Under `~/.gemini/antigravity-cli/skills/`, or as a link to a folder elsewhere, it is never listed.
 

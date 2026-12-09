@@ -9,7 +9,7 @@ The same eight skills install on Claude Code, Codex and Antigravity; the working
 | Install | `/plugin marketplace add`, then `/plugin install` | `codex plugin marketplace add`, then `codex plugin add`, then trust the hook in `/hooks` | `agy plugin install <URL>`; not in Antigravity's marketplace |
 | Update | By itself with `autoUpdate` on | `codex plugin marketplace upgrade`, then `codex plugin add` again | Uninstall, then install again: the install is a copy |
 | Skills | All eight | All eight, as `kaizen:<name>` | All eight |
-| Working rules | Printed by the plugin's hook into every session and subagent | Printed into every session, never a subagent, by a `SessionStart` hook — once you trust it | Printed once per conversation, before its first model call, by a `PreInvocation` hook in `hooks.json` at the repo root — on the `agy` CLI |
+| Working rules | Printed by the plugin's hook into every session and every subagent but the built-in [read-only and setup ones](../reference/rules-hook.md#when-it-prints) | Printed into every session, never a subagent, by a `SessionStart` hook — once you trust it | Printed once per conversation, before its first model call, by a `PreInvocation` hook in `hooks.json` at the repo root — on the `agy` CLI |
 | Repo instructions | `CLAUDE.md`; `AGENTS.md` through its `@AGENTS.md` line, or where the repo has no `CLAUDE.md` | `AGENTS.md`; never `CLAUDE.md` | `AGENTS.md`; never `CLAUDE.md` |
 | `Quota` row of `design-settle` | Read from `claude -p "/usage"` | Printed as `not read` | Printed as `not read` |
 

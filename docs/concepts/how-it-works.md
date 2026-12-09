@@ -7,7 +7,7 @@
 | When | What the session gets | From |
 |---|---|---|
 | A session starts | The repo's `AGENTS.md` | The repo; Codex and Antigravity read it, Claude Code through the `@AGENTS.md` line of `CLAUDE.md` |
-| A session or subagent starts | The [working rules](working-rules.md) | The plugin's [hook](../reference/rules-hook.md) |
+| A session or subagent starts, the built-in read-only and setup ones excepted | The [working rules](working-rules.md) | The plugin's [hook](../reference/rules-hook.md) |
 | A session starts | The plugin's skills in the host's skill list | The plugin |
 | The work matches a skill, or you run its command | That skill's one file | The plugin |
 

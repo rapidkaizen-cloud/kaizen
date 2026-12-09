@@ -81,6 +81,7 @@ description: Rules for the logic layer of an app — which key goes where, where
 - **The test attacks the enforcement point**: a constraint, trigger or RPC → attempt the forbidden write, a forbidden status transition included, as the bound role and expect the refusal, then the permitted one. A computation → call it with the rule's value, the value just inside and the value just outside.
 - **A rule that computes money, stock or pay also gets a property-based test that checks its invariant over generated input** — a total always equals the sum of its lines — with fast-check in TypeScript or its counterpart in the stack.
 - **Never mock the call under test, and never fix a failing rule test by editing the test.**
+- **`tdd` is installed → its `Anti-patterns` section binds every test you write**; its seam confirmation with the user does not, and it is not required.
 - **No test runner → raise it once**: install one now, or carry on unproven with a line `Prove: <rule>` where the repo keeps its owed work.
 
 ## Checks from corrections

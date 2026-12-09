@@ -20,6 +20,7 @@ How a session builds an app one page at a time, so each one ends on something th
 - **New code in a module of its own** where a file is over the repo's size limit. The limit is asked once and recorded in the Stack table; the rest of the file is left as it is.
 - **A report per page**: built · walked in the browser as which role, with the path of each screenshot, or `not walked` · what is left.
 - **A vague bug report read against the features table first**: the session finds the feature there and reproduces the bug by its `Drive`.
+- **A bug whose cause is not plain is diagnosed in phases** where `diagnosing-bugs` is installed: a command that fails on the bug, a minimal reproduction, ranked causes, the fix and its test. Its glossary and decision records are read only where your repo has them. It is not required: see [Install](../start/install.md#optional-engineering-skills).
 
 ## One driver per repo
 
