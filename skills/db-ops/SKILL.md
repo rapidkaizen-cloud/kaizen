@@ -1,6 +1,6 @@
 ---
 name: db-ops
-description: Rules for any SQL against the app's database — introspect before DDL, migrations as files, the four phases of a destructive operation, and the RLS role test. Use before writing or running SQL, a migration or an RLS policy, and before anything that deletes, renames or rewrites rows.
+description: SQL against the app's database. Use before SQL, a migration, an RLS policy, or anything that deletes, renames or rewrites rows.
 ---
 
 # db-ops — SQL against a live database

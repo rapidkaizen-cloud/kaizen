@@ -1,6 +1,6 @@
 ---
 name: logic-build
-description: Rules for the logic layer of an app — which key goes where, where a business rule is enforced, server handlers, errors, the data-layer folder, the test every rule leaves and the check a correction becomes. Use before writing a query, an API handler, an environment variable, anything that holds a key, code that enforces a business rule, or a lint, type or test that makes a mistake the user corrected impossible, and before fixing a slow page.
+description: Logic layer rules. Use before writing a query, API handler, environment variable, key or business rule, a check for a mistake the user corrected, or fixing a slow page.
 ---
 
 # logic-build — keys, rules, queries

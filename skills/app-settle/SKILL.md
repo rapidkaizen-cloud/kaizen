@@ -1,6 +1,6 @@
 ---
 name: app-settle
-description: Settles what an app is before it is built or continued — a short interview about the problem, the roles and the business rules, then the repo's `AGENTS.md` and its core documents. Bootstrap mode for a new repo, Document mode for an app that already exists. Use only when the user asks to settle, bootstrap, set up or document an app.
+description: Settle an app before building: interview, then `AGENTS.md` and core documents, for a new or existing repo. Use only when the user asks to settle, bootstrap, set up or document an app.
 ---
 
 # app-settle — what the app is, written down

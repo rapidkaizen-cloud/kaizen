@@ -2,6 +2,18 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.13.2] - 2026-12-09
+
+The eight skill descriptions, which every session loads, are pruned from 2,515 to 1,216 characters.
+
+### Changed
+
+- Each description keeps its leading word, its distinct triggers and, for `app-settle` and `design-settle`, "only when the user asks". Identity and process the skill body already carries are cut.
+
+To act on:
+
+- Nothing in an app repo.
+
 ## [kaizen 2.13.1] - 2026-12-09
 
 Four faults found in review of 2.11.0 to 2.13.0, before release.

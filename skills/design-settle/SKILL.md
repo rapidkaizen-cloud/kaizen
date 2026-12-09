@@ -1,6 +1,6 @@
 ---
 name: design-settle
-description: Settles an app's visual direction in one session — a reading, one round of questions, two direction frames drawn as real pages for the user to pick on screen, then `DESIGN.md` and one proving page. Use only when the user asks to design, redesign or restyle an app, or to settle its design system.
+description: Settle an app's look: two drawn direction frames to pick, then `DESIGN.md` and one proving page. Use only when the user asks to design, redesign or restyle an app, or settle its design system.
 ---
 
 # design-settle — direction, DESIGN.md, one proving page

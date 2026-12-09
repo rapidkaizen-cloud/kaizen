@@ -1,6 +1,6 @@
 ---
 name: ui-build
-description: Rules for building or changing any UI — where a component comes from, the loading, empty and failed states, inputs that write, and how on-screen text is written. Use before creating or editing a component, touching a styling value, or writing any user-facing text.
+description: UI rules. Use before creating or editing a component, touching a styling value, or writing on-screen text.
 ---
 
 # ui-build — components, states, copy

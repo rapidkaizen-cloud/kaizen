@@ -1,6 +1,6 @@
 ---
 name: build-flow
-description: How to build an app one page at a time so every session ends on something that works — the unit of work, the queue line, proposing a page's content before code, the order inside a page, and the three stops. Use when the user asks to build or continue a feature, a page or a batch of pages, or reports a bug in one.
+description: Build one page at a time. Use when the user asks to build or continue a feature, page or batch of pages, or reports a bug in one.
 ---
 
 # build-flow — one page at a time
