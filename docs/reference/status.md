@@ -8,7 +8,7 @@ Version 1.0.0 rewrote every skill. What earlier versions proved was proved on te
 
 | What | How it was seen |
 |---|---|
-| `verify_pages.js` | Its self-check passes, and it was run in headless Chrome against two scratch pages |
+| `verify_pages.js` | Its self-check passes, and it was run in headless Chrome against two scratch pages. Its `spacing` check was run on an on-scale and an off-scale scratch page, with and without a `DESIGN.md`, and not yet in a real app |
 | `norms-help` | Its self-check passes: the card is built from the files of this version |
 | Rules hook | Its self-check passes: it prints in every project, and stays silent with `.kaizen-rules-off` and without Node, from folders whose paths hold a space. An installed 1.7.0 session on Windows received the rules at its start |
 | `Quota` | `claude -p "/usage"` was read on a Max plan |

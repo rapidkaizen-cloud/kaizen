@@ -12,7 +12,8 @@
 // target : a path or hash (/settings, #/settings), opened against the start URL; anything
 //          else is a Playwright selector clicked to reach the page (role=tab[name="Settings"]).
 // Run from the app repo: Playwright and axe-core are resolved from its node_modules, axe-core
-// fetched from jsDelivr where the repo has none - never installed into the app.
+// fetched from jsDelivr where the repo has none - never installed into the app. The spacing
+// scale comes from the `spacing` tokens in the frontmatter of the repo's DESIGN.md.
 // Exit: 0 every row passed · 1 a row failed or could not run a check · 2 usage · 3 no Playwright.
 'use strict';
 const fs = require('fs');
@@ -24,7 +25,7 @@ const { createRequire } = require('module');
 
 const AXE_URL = 'https://cdn.jsdelivr.net/npm/axe-core@4.10.3/axe.min.js';
 // Each check is a count; above zero fails, null means it could not run.
-const CHECKS = ['errors', 'fonts', 'axe', 'contrast', 'motion', 'overflow'];
+const CHECKS = ['errors', 'fonts', 'axe', 'contrast', 'motion', 'overflow', 'spacing'];
 
 function parseArgs(argv) {
   const a = { pages: [], widths: [], out: '.design-audit/verify' };
@@ -51,28 +52,98 @@ function verdict(row) {
   return failed.length ? `FAIL ${failed.join(',')}` : unrun.length ? `n/v ${unrun.join(',')}` : 'pass';
 }
 
+// The `spacing` tokens of a DESIGN.md as length strings ('4px', '0.5rem'); null when there are none.
+// A bare number is px; em, token references and anything else are skipped.
+function parseSpacing(text) {
+  const lines = String(text).replace(/^﻿/, '').split(/\r?\n/);
+  if (lines[0].trim() !== '---') return null;
+  const end = lines.indexOf('---', 1);
+  const front = end < 0 ? [] : lines.slice(1, end);
+  const at = front.findIndex(l => /^spacing:\s*(#.*)?$/.test(l));
+  if (at < 0) return null;
+  const tokens = [];
+  let indent = null;
+  for (const l of front.slice(at + 1)) {
+    if (/^\S/.test(l)) break;
+    const m = l.match(/^(\s+)[^\s:#][^:]*:\s*(.*?)\s*$/);
+    if (!m) continue;
+    indent ??= m[1].length;
+    if (m[1].length !== indent) continue;
+    const v = m[2].replace(/\s+#.*$/, '').replace(/^(["'])(.*)\1$/, '$2').trim();
+    const d = v.match(/^(\d*\.?\d+)(px|rem)?$/);
+    if (d) tokens.push(`${d[1]}${d[2] || 'px'}`);
+  }
+  return tokens.length ? tokens : null;
+}
+
+// Both run inside the page too (their source is sent there), so each stands alone.
+const toPx = (token, root) => parseFloat(token) * (token.endsWith('rem') ? root : 1);
+const onScale = (v, scale) => Math.abs(v) === 0 || scale.some(s => Math.abs(Math.abs(v) - s) <= 0.5);
+
+// Runs in the page: counts the elements whose margin, padding or gap is off the scale, names the first three.
+function probeSpacing(tokens, toPxFn, onScaleFn) {
+  const root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const scale = tokens.map(t => toPxFn(t, root));
+  let count = 0;
+  const found = [];
+  for (const el of document.body.querySelectorAll('*')) {
+    if (['SCRIPT', 'STYLE', 'TEMPLATE'].includes(el.tagName) || (el.parentElement && el.parentElement.closest('svg')) || !el.getClientRects().length) continue;
+    const cs = getComputedStyle(el);
+    const typed = !!el.computedStyleMap;
+    const props = ['padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'margin-top', 'margin-bottom'];
+    if (typed || cs.marginLeft !== cs.marginRight) props.push('margin-left', 'margin-right');
+    if (/flex|grid/.test(cs.display)) props.push('row-gap', 'column-gap');
+    const bad = props.find(p => {
+      if (typed && p.startsWith('margin') && String(el.computedStyleMap().get(p)) === 'auto') return false;
+      const v = cs.getPropertyValue(p);
+      return /px$/.test(v) && !onScaleFn(parseFloat(v), scale);
+    });
+    if (!bad) continue;
+    count++;
+    if (found.length < 3) {
+      const id = el.id ? `#${el.id}` : '';
+      const cls = [...el.classList].slice(0, 2).map(c => `.${c}`).join('');
+      found.push({ sel: el.tagName.toLowerCase() + (id || cls), prop: bad, value: cs.getPropertyValue(bad) });
+    }
+  }
+  return { count, found };
+}
+
+const offenderLine = (r, o) => `spacing ${r.page} ${r.width}: ${o.sel} ${o.prop} ${o.value}`;
+
 function table(rows) {
   const cell = v => (v === null ? 'n/v' : String(v));
   const lines = ['page | width | verdict | ' + CHECKS.join(' | ') + ' | capture'];
   for (const r of rows) lines.push([r.page, r.width, verdict(r), ...CHECKS.map(k => cell(r[k])), r.shot || '-'].join(' | '));
   const bad = rows.filter(r => verdict(r) !== 'pass');
   lines.push(`rows ${rows.length} · failed ${bad.filter(r => verdict(r).startsWith('FAIL')).length} · not verified ${bad.filter(r => verdict(r).startsWith('n/v')).length}`);
+  for (const r of rows) if (r.spacing > 0) for (const o of r.spacingOff || []) lines.push(offenderLine(r, o));
   return { text: lines.join('\n'), ok: bad.length === 0 };
 }
 
 function selftest() {
   const a = parseArgs(['--url', 'http://localhost:5173', '--widths', '1440,375', 'home=/', 'settings=role=tab[name="Settings"]']);
-  const pass = { page: 'home', width: 1440, errors: 0, fonts: 0, axe: 0, contrast: 0, motion: 0, overflow: 0, shot: 'x.png' };
+  const pass = { page: 'home', width: 1440, errors: 0, fonts: 0, axe: 0, contrast: 0, motion: 0, overflow: 0, spacing: 0, shot: 'x.png' };
   const t = table([pass, { ...pass, width: 375, overflow: 12 }, { ...pass, page: 'settings', axe: null }]);
   const ok = a.widths.join() === '1440,375' && a.pages[1].target === 'role=tab[name="Settings"]'
     && isUrl('/') && isUrl('#/a') && !isUrl('role=tab') && verdict(pass) === 'pass'
     && t.text.includes('| FAIL overflow |') && t.text.includes('| n/v axe |') && t.text.endsWith('rows 3 · failed 1 · not verified 1') && !t.ok
     && table([pass]).ok;
+  const sample = '---\r\nname: X\ncolors:\n  primary: "#fff"\nspacing:\n  xs: 4px\n  sm: "8px"\n  md: 1rem # base\n  lg: 24\n  em: 2em\n  ref: "{spacing.md}"\n  nested:\n    a: 5px\ntypography:\n  h1:\n    fontSize: 48px\n---\n# body\nspacing:\n  x: 3px\n';
+  const scale = [4, 8, 16];
+  const off = table([{ ...pass, spacing: 2, spacingOff: [{ sel: 'div.card', prop: 'margin-top', value: '13px' }, { sel: 'ul#nav', prop: 'row-gap', value: '15px' }] }, pass]);
+  const spacingOk = parseSpacing(sample).join() === '4px,8px,1rem,24px' && toPx('1rem', 18) === 18 && toPx('4px', 18) === 4
+    && !onScale(13, scale) && onScale(0, scale) && onScale(-8, scale) && onScale(8.3, scale) && onScale(16, scale)
+    && parseSpacing('# no frontmatter') === null && parseSpacing('---\nname: X\n---\n') === null
+    && parseSpacing('---\nspacing:\n  a: 2em\n---\n') === null
+    && table([{ ...pass, spacing: null }]).text.includes('| n/v spacing |')
+    && off.text.includes('| FAIL spacing |')
+    && off.text.endsWith('rows 2 · failed 1 · not verified 0\nspacing home 1440: div.card margin-top 13px\nspacing home 1440: ul#nav row-gap 15px');
   let refused = 0;
   for (const bad of [[], ['--url', 'x', '--app', 'y', '--widths', '1', 'a=/'], ['--url', 'x', 'a=/'], ['--url', 'x', '--widths', '1']]) {
     try { parseArgs(bad); } catch { refused++; }
   }
-  if (!ok || refused !== 4) throw new Error('verify_pages: selftest failed');
+  if (!ok || !spacingOk || refused !== 4) throw new Error('verify_pages: selftest failed');
   return 'ok';
 }
 
@@ -107,7 +178,7 @@ async function launchApp(exe) {
   throw new Error(exited ? 'the app exited before its webview opened - is another copy of it already running?' : 'no webview answered on the debugging port within 30 s');
 }
 
-async function measure(page, axeSrc, measureSrc) {
+async function measure(page, axeSrc, measureSrc, scale) {
   const row = {};
   row.fonts = await page.evaluate(async () => { await Promise.allSettled([...document.fonts].map(f => f.load())); return [...document.fonts].filter(f => f.status === 'error').length; }).catch(() => null);
   row.overflow = await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)).catch(() => null);
@@ -117,6 +188,11 @@ async function measure(page, axeSrc, measureSrc) {
     const r = await window.axe.run(document, { resultTypes: ['violations'] });
     return r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical').reduce((n, v) => n + v.nodes.length, 0);
   }, axeSrc).catch(() => null);
+  row.spacing = null;
+  if (scale) {
+    const r = await page.evaluate(`(${probeSpacing})(${JSON.stringify(scale)}, ${toPx}, ${onScale})`).catch(() => null);
+    if (r) { row.spacing = r.count; row.spacingOff = r.found; }
+  }
   try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForTimeout(300);
@@ -136,6 +212,8 @@ async function main() {
   let axeSrc = axe;
   if (axeSrc === null) axeSrc = await fetch(AXE_URL).then(r => (r.ok ? r.text() : null)).catch(() => null);
   const measureSrc = fs.readFileSync(path.join(__dirname, 'audit_measure.js'), 'utf8');
+  let scale = null;
+  try { scale = parseSpacing(fs.readFileSync(path.join(process.cwd(), 'DESIGN.md'), 'utf8')); } catch { /* no DESIGN.md: spacing is not verified */ }
   fs.mkdirSync(a.out, { recursive: true });
 
   let browser, app, page, start;
@@ -170,7 +248,7 @@ async function main() {
         if (!reached) { rows.push({ page: p.name, width, ...Object.fromEntries(CHECKS.map(k => [k, null])), shot: 'not reached' }); continue; }
         await page.setViewportSize({ width, height: 900 });
         await page.waitForTimeout(300);
-        const row = await measure(page, axeSrc, measureSrc);
+        const row = await measure(page, axeSrc, measureSrc, scale);
         const shot = path.join(a.out, `${p.name.replace(/[^\w.-]+/g, '-')}-${width}.png`);
         await page.screenshot({ path: shot, fullPage: true }).catch(() => {});
         rows.push({ page: p.name, width, errors, ...row, shot: fs.existsSync(shot) ? shot : null });
