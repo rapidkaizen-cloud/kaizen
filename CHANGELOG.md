@@ -2,6 +2,23 @@
 
 All notable changes to the `kaizen` plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 1.0.0 are in `git log`.
 
+## [kaizen 2.15.0] - 2026-12-22
+
+`design-settle` reads the reference you pick from its published `DESIGN.md`, and asks how close to come.
+
+### Added
+
+- The reference question offers two or three products that fit the app: from `VoltAgent/official-design-md` for an app people work in, from `VoltAgent/awesome-design-md`, the free part of getdesign.md, for a landing page or a named brand. One file is fetched to the system's temp folder; nothing is installed and no account is needed.
+- A `How close` question: `inspiration`, the default, puts the reference in one frame; `1:1` takes its exact colours, type scale, spacing, radii and component shapes into both. Layout, navigation and content stay the app's own, and a floor still wins.
+
+### Changed
+
+- The `Overview` section of `DESIGN.md` records the reference with how close it was taken.
+
+To act on:
+
+- Nothing in an app repo.
+
 ## [kaizen 2.14.2] - 2026-12-09
 
 The `spacing` check release is merged onto 2.13.2.
