@@ -6,7 +6,7 @@ One session that settles an app's visual direction: two frames to pick from, the
 |---|---|
 | Kind | Skill — runs only when you ask |
 | Run | `/kaizen:design-settle` |
-| Reads | `AGENTS.md`, `docs/`, `DESIGN.md`, the styling files, the component folder, the routes |
+| Reads | `AGENTS.md`, `docs/`, `DESIGN.md`, the styling files, the component folder, the routes, and the published `DESIGN.md` of the reference you pick |
 | Writes | `DESIGN.md`, the styling files, the proving page and the shared components it needs, lines in `docs/queue.md` |
 | Works in | `src/design-canvas/` — the frames and the check's screenshots, deleted at the close |
 | Commits | Once, at the close. Never pushes, merges or opens a pull request |
@@ -33,6 +33,30 @@ Printed first, before anything is asked:
 3. **At the two frames**: `A`, `B`, a mix, or neither. A mix is applied and shown again until you ratify it; `neither` gets one new pair. A pick or a mix that asks for an item below a floor is named with its fix before it is drawn, and the frames come with one line counting what each floor caught.
 
 It does not stop while it writes `DESIGN.md`: each value the picked frame does not show is printed as one line with its basis, and a line you cancel is corrected in one edit.
+
+## The reference
+
+A reference is optional. The session offers two or three products that fit your app, or takes the one you name, and reads that product's published `DESIGN.md` instead of working from memory.
+
+| Your app | Where the file comes from |
+|---|---|
+| One people work in: an ERP, a portal, a CRM | [`official-design-md`](https://github.com/VoltAgent/official-design-md), an index of files the companies publish themselves, Ant Design and Atlassian among them |
+| A landing page, or a brand that index lacks | [`awesome-design-md`](https://github.com/VoltAgent/awesome-design-md), the free part of [getdesign.md](https://getdesign.md/): over 130 analyses of public websites, not official design systems |
+
+You choose how close the result comes:
+
+| | `inspiration` (recommended) | `1:1` |
+|---|---|---|
+| Taken from the file | Mood, colour direction, type character, density | The exact colours, type scale, spacing, radii and component shapes |
+| Frames | A holds the reference, B another direction | Both hold it and differ in layout |
+
+- **`1:1` copies a style, not a page.** Layout, navigation and content come from your app, because most of these files describe marketing pages.
+- **What you said stays wins over the reference**, and so does a floor.
+- **No logo, brand name or image is taken**, and a proprietary font is replaced by the closest free one.
+- **In `1:1`, each value the file lacks or the session changed is printed** as one line you can cancel.
+- **Nothing is installed.** The file is fetched to the system's temp folder with no account, and the site's command-line tool and MCP server are not used.
+- **You can hand over a file of your own**, for example one from a paid getdesign.md plan.
+- **A brand in neither list is said so**, with the closest entry offered. A file that cannot be fetched is reported as `reference not read`, and the session carries on.
 
 ## The frames
 
